@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Gen III Master Compendium &amp; Nature Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #f8fafc;
+        }
+        .theme-frlg {
+            --accent: #ef4444;
+            --accent-hover: #dc2626;
+            --accent-soft: rgba(239, 68, 68, 0.15);
+            --accent-border: rgba(239, 68, 68, 0.4);
+        }
+        .theme-rse {
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.15);
+            --accent-border: rgba(16, 185, 129, 0.4);
+        }
+        .card-hover {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45);
+        }
+        .sprite-img {
+            image-rendering: pixelated;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white theme-frlg" id="appBody">
+
+    <!-- Top Navigation & Master Section Switcher -->
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+            <!-- Top Row: Title + Primary Module Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                            <span>Gen III Master Compendium</span>
+                            <span id="gameBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow">
+                                FRLG / RSE
+                            </span>
+                        </h1>
+                        <p class="text-xs text-slate-400 mt-0.5">Natures • Post-Game Guide • Ditto IVs • Battle Frontier</p>
+                    </div>
+                </div>
+
+                <!-- Master Module Navigation -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="masterTabs">
+                    <button data-module="natures" class="master-tab active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition shrink-0">
+                        1. Best Natures
+                    </button>
+                    <button data-module="postgame" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
+                        2. Post-Game &amp; Training
+                    </button>
+                    <button data-module="ditto" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
+                        3. Ditto IV Checker
+                    </button>
+                    <button data-module="frontier" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
+                        4. Battle Frontier Roster
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Sub-Header Controls for Module 1: Best Natures -->
+            <div id="naturesControls" class="pt-2 border-t border-slate-800/80 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <!-- Game Switcher Tabs -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800 self-start">
+                        <button id="tabFRLG" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow">
+                            <span>FireRed / LeafGreen</span>
+                        </button>
+                        <button id="tabRSE" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+                            <span>Ruby / Sapphire / Emerald</span>
+                        </button>
+                    </div>
+
+                    <!-- Search & View Mode Controls -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <div class="relative flex-grow sm:w-64">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <input type="text" id="searchInput" placeholder="Search Pokémon, note, or nature..." 
+                                class="w-full pl-9 pr-8 py-1.5 bg-slate-800/90 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                            <button id="clearSearch" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-white">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="inline-flex bg-slate-800 p-1 rounded-xl border border-slate-700 self-start sm:self-auto">
+                            <button id="btnCardsView" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white shadow transition">
+                                Cards
+                            </button>
+                            <button id="btnMatrixView" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                                5×5 Matrix
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="statFilters">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 shrink-0">Boosted Stat:</span>
+                    <button data-stat="ALL" class="filter-pill active px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-900 transition shrink-0">All</button>
+                    <button data-stat="Attack" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0">+ Attack</button>
+                    <button data-stat="Defense" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0">+ Defense</button>
+                    <button data-stat="Speed" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0">+ Speed</button>
+                    <button data-stat="Sp. Atk" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0">+ Sp. Atk</button>
+                    <button data-stat="Sp. Def" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0">+ Sp. Def</button>
+                    <button data-stat="Special" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30 transition shrink-0">Flexible / Starters</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- MODULE 1: BEST NATURES (FRLG & RSE)                       -->
+        <!-- ========================================================= -->
+        <div id="module-natures" class="space-y-6">
+            <section id="specialSection" class="space-y-3"></section>
+
+            <div id="emptyState" class="hidden text-center py-16 bg-slate-900/60 rounded-2xl border border-slate-800">
+                <p class="text-slate-300 font-medium">No Pokémon or Natures matched your current filters.</p>
+                <button id="resetAllBtn" class="mt-3 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold rounded-xl transition">
+                    Reset Search &amp; Filters
+                </button>
+            </div>
+
+            <div id="cardsViewContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <div id="matrixViewContainer" class="hidden overflow-x-auto pb-4">
+                <div class="min-w-[1024px] bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-2xl">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <div class="flex items-center gap-4 text-xs font-semibold">
+                            <span class="text-rose-400">▼ Rows: Raises Stat (+10%)</span>
+                            <span class="text-sky-400">▶ Columns: Lowers Stat (-10%)</span>
+                        </div>
+                        <span class="text-xs text-slate-400">Hover over any sprite for details</span>
+                    </div>
+                    <div class="grid grid-cols-6 gap-2.5" id="matrixGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 2: GEN 3 POST-GAME & TRAINING GUIDE                -->
+        <!-- ========================================================= -->
+        <div id="module-postgame" class="hidden space-y-6">
+            <!-- Sub-navigation for Post-Game Sections -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0" id="pgSubTabs">
+                    <button data-pg="tms" class="pg-tab active px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shrink-0">TMs &amp; Tutors</button>
+                    <button data-pg="items" class="pg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white shrink-0">Key Items &amp; Thief</button>
+                    <button data-pg="utility" class="pg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white shrink-0">Utility &amp; Pickup</button>
+                    <button data-pg="breeding" class="pg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white shrink-0">Breeding &amp; IV Judge</button>
+                    <button data-pg="ev" class="pg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white shrink-0">EV &amp; EXP Training</button>
+                    <button data-pg="money" class="pg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white shrink-0">Money, Shiny &amp; Cards</button>
+                </div>
+                <div class="relative sm:w-60">
+                    <input type="text" id="pgSearchInput" placeholder="Filter post-game guide..." 
+                        class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+            </div>
+
+            <!-- Dynamic Post-Game Content Area -->
+            <div id="pgContentArea" class="space-y-6"></div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 3: DITTO PERFECT IV CHECKER (GEN III)              -->
+        <!-- ========================================================= -->
+        <div id="module-ditto" class="hidden space-y-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <span>Ditto Perfect IV Reference &amp; Instant Checker</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">0 EVs Assumed</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">All Ditto base stats are 48. HP is unaffected by Nature. Verify with the IV Judge north of the Emerald Battle Frontier Pokémon Center.</p>
+                    </div>
+                    <div class="text-xs bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1 shrink-0">
+                        <div><span class="font-bold text-emerald-400">Emerald:</span> Desert Underpass (East of Fallarbor Town)</div>
+                        <div><span class="font-bold text-rose-400">FRLG:</span> Routes 13–15, Cerulean Cave (1F/2F/B1F), Pokémon Mansion B1F</div>
+                    </div>
+                </div>
+
+                <!-- Interactive Ditto Stat Evaluator -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ditto Level</label>
+                        <select id="dittoLevelSelect" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="ALL">Show All Levels (23–67)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Observed HP Stat</label>
+                        <input type="number" id="dittoHpInput" placeholder="e.g. 96" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Observed Other Stat</label>
+                        <input type="number" id="dittoStatInput" placeholder="e.g. 58" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div class="flex flex-col justify-center bg-slate-900 border border-slate-800 rounded-lg p-2.5">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Quick Evaluation</span>
+                        <div id="dittoEvalResult" class="text-xs font-bold text-purple-300 mt-0.5">Select level or enter stats...</div>
+                    </div>
+                </div>
+
+                <!-- Full Ditto IV Reference Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-300 border-b border-slate-800">
+                                <th class="py-2.5 px-3 font-bold">Level</th>
+                                <th class="py-2.5 px-3 font-bold text-emerald-400">Max HP (31 IV)</th>
+                                <th class="py-2.5 px-3 font-bold text-amber-300">Neutral Nature Stat (IVs)</th>
+                                <th class="py-2.5 px-3 font-bold text-rose-400">+10% Beneficial Stat (IVs)</th>
+                                <th class="py-2.5 px-3 font-bold text-sky-400">-10% Hindering Stat (IVs)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dittoTableBody" class="divide-y divide-slate-800/70"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 4: EMERALD BATTLE FRONTIER TRAINER ROSTER          -->
+        <!-- ========================================================= -->
+        <div id="module-frontier" class="hidden space-y-5">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                            <span>Emerald Battle Frontier Opponent Sets</span>
+                            <span id="bfCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0 Sets</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Search enemy sets by Pokémon, Held Item, Move, Nature, or Ability (Compiled from Frontier Compendium).</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="bfSearchInput" placeholder="Search Species, Move, Item, Nature..." 
+                            class="sm:w-72 px-3.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="bfNatureFilter" class="px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="ALL">All Natures</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battle Frontier Table -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-300 border-b border-slate-800 uppercase text-[11px] tracking-wider">
+                                <th class="py-3 px-3 font-bold">#</th>
+                                <th class="py-3 px-3 font-bold">Species (Set)</th>
+                                <th class="py-3 px-3 font-bold">Nature</th>
+                                <th class="py-3 px-3 font-bold">Held Item</th>
+                                <th class="py-3 px-3 font-bold">Moveset</th>
+                                <th class="py-3 px-3 font-bold">Ability</th>
+                                <th class="py-3 px-3 font-bold">EVs (HP/Atk/Def/SpA/SpD/Spe)</th>
+                                <th class="py-3 px-3 font-bold">Lv.50 Speed / Stats</th>
+                                <th class="py-3 px-3 font-bold">Lv.100 Speed / Stats</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bfTableBody" class="divide-y divide-slate-800/70"></tbody>
+                    </table>
+                </div>
+                <div id="bfPagination" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                    <span id="bfPageInfo">Showing 1-50</span>
+                    <div class="flex gap-2">
+                        <button id="bfPrevPage" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40">Previous</button>
+                        <button id="bfNextPage" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-900/60 py-5 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Pokémon Generation III Master Compendium • FireRed / LeafGreen / Ruby / Sapphire / Emerald</p>
+            <p>Includes Damage Race Natures, Post-Game Guide (Nostalgic Nighthawk), Ditto IV Tables &amp; Battle Frontier Sets</p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. MASTER NATURES & GAME DATA (FRLG & RSE)
+        // =========================================================================
+        const NATURES_META = [
+            { name: "Hardy",   plus: "Attack",  minus: "Attack",  neutral: true },
+            { name: "Lonely",  plus: "Attack",  minus: "Defense", neutral: false },
+            { name: "Brave",   plus: "Attack",  minus: "Speed",   neutral: false },
+            { name: "Adamant", plus: "Attack",  minus: "Sp. Atk", neutral: false },
+            { name: "Naughty", plus: "Attack",  minus: "Sp. Def", neutral: false },
+            { name: "Bold",    plus: "Defense", minus: "Attack",  neutral: false },
+            { name: "Docile",  plus: "Defense", minus: "Defense", neutral: true },
+            { name: "Relaxed", plus: "Defense", minus: "Speed",   neutral: false },
+            { name: "Impish",  plus: "Defense", minus: "Sp. Atk", neutral: false },
+            { name: "Lax",     plus: "Defense", minus: "Sp. Def", neutral: false },
+            { name: "Timid",   plus: "Speed",   minus: "Attack",  neutral: false },
+            { name: "Hasty",   plus: "Speed",   minus: "Defense", neutral: false },
+            { name: "Serious", plus: "Speed",   minus: "Speed",   neutral: true },
+            { name: "Jolly",   plus: "Speed",   minus: "Sp. Atk", neutral: false },
+            { name: "Naive",   plus: "Speed",   minus: "Sp. Def", neutral: false },
+            { name: "Modest",  plus: "Sp. Atk", minus: "Attack",  neutral: false },
+            { name: "Mild",    plus: "Sp. Atk", minus: "Defense", neutral: false },
+            { name: "Quiet",   plus: "Sp. Atk", minus: "Speed",   neutral: false },
+            { name: "Bashful", plus: "Sp. Atk", minus: "Sp. Atk", neutral: true },
+            { name: "Rash",    plus: "Sp. Atk", minus: "Sp. Def", neutral: false },
+            { name: "Calm",    plus: "Sp. Def", minus: "Attack",  neutral: false },
+            { name: "Gentle",  plus: "Sp. Def", minus: "Defense", neutral: false },
+            { name: "Sassy",   plus: "Sp. Def", minus: "Speed",   neutral: false },
+            { name: "Careful", plus: "Sp. Def", minus: "Sp. Atk", neutral: false },
+            { name: "Quirky",  plus: "Sp. Def", minus: "Sp. Def", neutral: true }
+        ];
+
+        const GAME_DATA = {
+            FRLG: {
+                spriteFolder: "firered-leafgreen",
+                specialHighlights: [
+                    {
+                        title: "Any Nature (No Nature Helped)",
+                        badge: "Flexible",
+                        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+                        items: [
+                            { name: "Ditto", id: 132, note: "Any nature" },
+                            { name: "Dragonite", id: 149, note: "Any nature" },
+                            { name: "Wigglytuff", id: 40, note: "Any nature" }
+                        ]
+                    },
+                    {
+                        title: "Split / Even Nature Choice",
+                        badge: "Trade Evolution",
+                        badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+                        items: [
+                            { name: "Alakazam", id: 65, note: "Timid & Modest about even (Trade)" }
+                        ]
+                    }
+                ],
+                byNature: {
+                    "Adamant": [
+                        { name: "Aerodactyl", id: 142 }, { name: "Beedrill", id: 15 }, { name: "Dodrio", id: 85 },
+                        { name: "Dugtrio", id: 51 }, { name: "Farfetch'd", id: 83, note: "Trade, fixed" }, { name: "Fearow", id: 22 },
+                        { name: "Golbat", id: 42 }, { name: "Graveler", id: 75 }, { name: "Hitmonlee", id: 106 },
+                        { name: "Kabutops", id: 141 }, { name: "Kangaskhan", id: 115 }, { name: "Kingler", id: 99 },
+                        { name: "Machoke", id: 67 }, { name: "Marowak", id: 105 }, { name: "Muk", id: 89 },
+                        { name: "Nidoking", id: 34 }, { name: "Onix", id: 95 }, { name: "Parasect", id: 47 },
+                        { name: "Pidgeot", id: 18 }, { name: "Pinsir", id: 127 }, { name: "Primeape", id: 57 },
+                        { name: "Raticate", id: 20 }, { name: "Rhydon", id: 112 }, { name: "Sandslash", id: 28 },
+                        { name: "Scyther", id: 123 }, { name: "Snorlax", id: 143 }, { name: "Tauros", id: 128 },
+                        { name: "Golem", id: 76, note: "Trade" }, { name: "Machamp", id: 68, note: "Trade" }
+                    ],
+                    "Modest": [
+                        { name: "Articuno", id: 144 }, { name: "Blastoise", id: 9 }, { name: "Butterfree", id: 12 },
+                        { name: "Dewgong", id: 87 }, { name: "Electabuzz", id: 125 }, { name: "Electrode", id: 101 },
+                        { name: "Exeggutor", id: 103 }, { name: "Golduck", id: 55 }, { name: "Hypno", id: 97 },
+                        { name: "Jolteon", id: 135 }, { name: "Lapras", id: 131 }, { name: "Magmar", id: 126 },
+                        { name: "Moltres", id: 146 }, { name: "Ninetales", id: 38 }, { name: "Porygon", id: 137 },
+                        { name: "Slowbro", id: 80 }, { name: "Slugma", id: 218 }, { name: "Starmie", id: 121 },
+                        { name: "Tangela", id: 114 }, { name: "Vaporeon", id: 134 }, { name: "Venomoth", id: 49 },
+                        { name: "Mewtwo", id: 150, note: "Post-Elite Four" }
+                    ],
+                    "Timid": [
+                        { name: "Cloyster", id: 91 }, { name: "Haunter", id: 93 }, { name: "Kadabra", id: 64 },
+                        { name: "Magneton", id: 82 }, { name: "Mr. Mime", id: 122, note: "Trade, fixed" }, { name: "Seadra", id: 117 },
+                        { name: "Tentacruel", id: 73 }, { name: "Venusaur", id: 3 }, { name: "Gengar", id: 94, note: "Trade" }
+                    ],
+                    "Jolly": [{ name: "Hitmonchan", id: 107 }],
+                    "Hasty": [{ name: "Gyarados", id: 130 }, { name: "Seaking", id: 119 }],
+                    "Mild": [{ name: "Arbok", id: 24 }, { name: "Jynx", id: 124, note: "Trade, fixed" }, { name: "Raichu", id: 26 }],
+                    "Naughty": [{ name: "Persian", id: 53 }, { name: "Victreebel", id: 71 }, { name: "Zapdos", id: 145 }],
+                    "Rash": [{ name: "Charizard", id: 6 }, { name: "Flareon", id: 136 }, { name: "Poliwrath", id: 62 }, { name: "Rapidash", id: 78 }],
+                    "Lonely": [{ name: "Arcanine", id: 59 }, { name: "Nidoqueen", id: 31 }],
+                    "Brave": [{ name: "Clefable", id: 36 }, { name: "Weezing", id: 110 }],
+                    "Quiet": [{ name: "Dunsparce", id: 206 }, { name: "Vileplume", id: 45 }],
+                    "Sassy": [{ name: "Omastar", id: 139 }],
+                    "Bold": [{ name: "Chansey", id: 113 }],
+                    "Relaxed": [{ name: "Lickitung", id: 108, note: "Trade, fixed" }]
+                }
+            },
+            RSE: {
+                spriteFolder: "emerald",
+                specialHighlights: [
+                    {
+                        title: "Hoenn Starters",
+                        badge: "Starters",
+                        badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+                        items: [
+                            { name: "Sceptile", id: 254, note: "Modest" },
+                            { name: "Swampert", id: 260, note: "Brave or Adamant" },
+                            { name: "Blaziken", id: 257, note: "Lonely or Adamant" }
+                        ]
+                    },
+                    {
+                        title: "Special & Untested Cases",
+                        badge: "Special Notes",
+                        badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/30",
+                        items: [
+                            { name: "Rayquaza", id: 384, note: "Any nature works" },
+                            { name: "Wobbuffet", id: 202, note: "Not tested in damage race" }
+                        ]
+                    }
+                ],
+                byNature: {
+                    "Adamant": [
+                        { name: "Swampert", id: 260, note: "Starter (or Brave)" }, { name: "Blaziken", id: 257, note: "Starter (or Lonely)" },
+                        { name: "Linoone", id: 264 }, { name: "Swellow", id: 277 }, { name: "Slaking", id: 289 },
+                        { name: "Delcatty", id: 301 }, { name: "Spinda", id: 327 }, { name: "Wigglytuff", id: 40 },
+                        { name: "Kecleon", id: 352 }, { name: "Dodrio", id: 85 }, { name: "Hariyama", id: 297 },
+                        { name: "Machoke", id: 67 }, { name: "Breloom", id: 286 }, { name: "Heracross", id: 214 },
+                        { name: "Graveler", id: 75 }, { name: "Aggron", id: 306 }, { name: "Nosepass", id: 299 },
+                        { name: "Solrock", id: 338 }, { name: "Sandslash", id: 28 }, { name: "Rhydon", id: 112 },
+                        { name: "Armaldo", id: 348 }, { name: "Cradily", id: 346 }, { name: "Relicanth", id: 369 },
+                        { name: "Corsola", id: 222 }, { name: "Skarmory", id: 227 }, { name: "Regirock", id: 377 },
+                        { name: "Registeel", id: 379 }, { name: "Ninjask", id: 291 }, { name: "Shedinja", id: 292 },
+                        { name: "Volbeat", id: 313 }, { name: "Dustox", id: 269 }, { name: "Pinsir", id: 127 },
+                        { name: "Crobat", id: 169 }, { name: "Muk", id: 89 }, { name: "Weezing", id: 110 },
+                        { name: "Swalot", id: 317 }, { name: "Azumarill", id: 184, note: "If Huge Power" }
+                    ],
+                    "Modest": [
+                        { name: "Sceptile", id: 254, note: "Starter" }, { name: "Sharpedo", id: 319 }, { name: "Crawdaunt", id: 342 },
+                        { name: "Tentacruel", id: 73 }, { name: "Wailord", id: 321 }, { name: "Milotic", id: 350 },
+                        { name: "Starmie", id: 121 }, { name: "Seadra", id: 117 }, { name: "Lanturn", id: 171 },
+                        { name: "Clamperl", id: 366 }, { name: "Ludicolo", id: 272 }, { name: "Manectric", id: 310 },
+                        { name: "Minun", id: 312 }, { name: "Plusle", id: 311 }, { name: "Electrode", id: 101 },
+                        { name: "Raichu", id: 26 }, { name: "Kadabra", id: 64 }, { name: "Gardevoir", id: 282 },
+                        { name: "Grumpig", id: 326 }, { name: "Chimecho", id: 358 }, { name: "Xatu", id: 178 },
+                        { name: "Glalie", id: 362 }, { name: "Walrein", id: 365 }, { name: "Regice", id: 378 },
+                        { name: "Shiftry", id: 275 }, { name: "Cacturne", id: 332 }, { name: "Tropius", id: 357 },
+                        { name: "Ninetales", id: 38 }, { name: "Castform", id: 351 }
+                    ],
+                    "Timid": [{ name: "Pelipper", id: 279 }, { name: "Magneton", id: 82 }, { name: "Altaria", id: 334 }],
+                    "Jolly": [{ name: "Exploud", id: 295 }, { name: "Donphan", id: 232 }, { name: "Sableye", id: 302 }, { name: "Banette", id: 354 }],
+                    "Lonely": [{ name: "Blaziken", id: 257, note: "Starter (or Adamant)" }, { name: "Salamence", id: 373 }, { name: "Seaking", id: 119 }, { name: "Whiscash", id: 340 }, { name: "Illumise", id: 314 }],
+                    "Mild": [{ name: "Mightyena", id: 262 }, { name: "Flygon", id: 330 }, { name: "Claydol", id: 344 }, { name: "Girafarig", id: 203 }, { name: "Luvdisc", id: 370 }],
+                    "Quiet": [{ name: "Camerupt", id: 323 }, { name: "Torkoal", id: 324 }, { name: "Magcargo", id: 219 }, { name: "Vileplume", id: 45 }, { name: "Bellossom", id: 182 }],
+                    "Brave": [{ name: "Swampert", id: 260, note: "Starter (or Adamant)" }, { name: "Mawile", id: 303 }],
+                    "Hasty": [{ name: "Absol", id: 359 }, { name: "Gyarados", id: 130 }],
+                    "Naive": [{ name: "Beautifly", id: 267 }, { name: "Seviper", id: 336 }],
+                    "Rash": [{ name: "Golduck", id: 55 }],
+                    "Sassy": [{ name: "Dusclops", id: 356 }]
+                }
+            }
+        };
+
+        // =========================================================================
+        // 2. POST-GAME GUIDE DATA (FROM POKEMON GEN 3 GUIDE V1 PDF)
+        // =========================================================================
+        const POSTGAME_DATA = {
+            tms: [
+                { id: "TM02", move: "Dragon Claw", frlg: "Victory Road.", rse: "Back of Meteor Falls (where Bagon spawns). Needs Surf & Waterfall." },
+                { id: "TM04", move: "Calm Mind", frlg: "Saffron City Gym: Defeat Sabrina.", rse: "Mossdeep City Gym: Defeat Tate & Liza." },
+                { id: "TM05", move: "Roar", frlg: "Mt. Moon exit before jumping down to Cerulean; Celadon Dept. Store 2F (1,000 Coins).", rse: "Route 114: Talk to the guy with a Poochyena." },
+                { id: "TM06", move: "Toxic", frlg: "Fuchsia City Gym: Defeat Koga.", rse: "Fiery Path (Requires Strength)." },
+                { id: "TM13", move: "Ice Beam", frlg: "Celadon City Game Corner (4,000 Coins).", rse: "Mauville City Game Corner (4,000 Coins)." },
+                { id: "TM17", move: "Protect", frlg: "Power Plant.", rse: "Lilycove Department Store (3,000 Coins)." },
+                { id: "TM24", move: "Thunderbolt", frlg: "Celadon City Game Corner (4,000 Coins).", rse: "Mauville City Game Corner (4,000 Coins)." },
+                { id: "TM26", move: "Earthquake", frlg: "Victory Road.", rse: "Seafloor Cavern (needs Surf, Strength, Rock Smash). Also 1% Pickup at Lv 91-100 in Emerald." },
+                { id: "TM29", move: "Psychic", frlg: "Saffron City: Building to the right of the Pokémon Center.", rse: "Mauville City Game Corner (3,500 Coins)." },
+                { id: "TM31", move: "Brick Break", frlg: "S.S. Anne 1F (2nd leftmost door); Celadon Dept. Store 2F (3,000 Coins).", rse: "Northwest house in Sootopolis City." },
+                { id: "TM32", move: "Double Team", frlg: "Safari Zone Area 4.", rse: "Mauville City Game Corner (1,500 Coins)." },
+                { id: "TM35", move: "Flamethrower", frlg: "Celadon City Game Corner (4,000 Coins).", rse: "Mauville City Game Corner (4,000 Coins)." },
+                { id: "TM36", move: "Sludge Bomb", frlg: "Team Rocket Warehouse (Five Island).", rse: "Dewford Hall: Guy with glasses (requires 5 badges)." },
+                { id: "TM41", move: "Torment", frlg: "Saffron City: Silph Co. Floor 4.", rse: "Slateport City: Sailor in the Battle Tent." },
+                { id: "TM44", move: "Rest", frlg: "S.S. Anne B1F (2nd leftmost door).", rse: "House in the northeast part of Lilycove City." },
+                { id: "TM46", move: "Thief", frlg: "Mt. Moon: Take ladder near the trainer with yellow hat on path to Cerulean.", rse: "Slateport City: Oceanic Museum 1F (speak to Team Aqua/Magma Grunt)." }
+            ],
+            tutors: [
+                { move: "Frenzy Plant / Hydro Cannon / Blast Burn", frlg: "Two Island (Cape Brink). Works only on Kanto starters.", emerald: "N/A" },
+                { move: "Explosion", frlg: "Hiker at the base of Mt. Ember on One Island.", emerald: "Pacifidlog Town Pokémon Center (guy sitting at table)." },
+                { move: "Swords Dance", frlg: "Seven Island: Trainer on the bridge to Sevault Canyon.", emerald: "Battle Frontier: Small house next to Battle Dome (48 BP)." },
+                { move: "Substitute", frlg: "Fuchsia City: Bug Catcher by Kangaskhan pen.", emerald: "Lilycove City: Roof of Department Store." },
+                { move: "Thunder Wave", frlg: "Saffron City: Silph Co. 2F (girl looking against wall).", emerald: "Battle Frontier: House next to Battle Dome (48 BP)." },
+                { move: "Counter", frlg: "Celadon City Dept. Store 3F (clerk at counter).", emerald: "Battle Frontier: House next to Battle Dome (48 BP)." },
+                { move: "Rock Slide", frlg: "Rock Tunnel: Trainer with a yellow hat.", emerald: "Battle Frontier: House next to Battle Dome (48 BP)." },
+                { move: "Seismic Toss", frlg: "Pewter City Museum (Cut tree entrance, scientist at computer).", emerald: "Battle Frontier: House next to Battle Dome (24 BP)." },
+                { move: "Mud-Slap / Icy Wind", frlg: "N/A", emerald: "Battle Frontier: House next to Battle Dome (24 BP each)." },
+                { move: "Ice / Thunder / Fire Punch", frlg: "N/A", emerald: "Battle Frontier: House next to Battle Dome (48 BP each)." }
+            ],
+            keyItems: [
+                { item: "Amulet Coin", use: "Doubles prize money if holder participates in battle.", frlg: "Gate between Celadon & Route 16 (Oak's Aide, 40+ Pokémon caught).", rse: "Speak to Mom in Littleroot Town after earning 5 badges." },
+                { item: "Everstone", use: "50% chance to pass holder's Nature to offspring (Female or Ditto; Emerald ONLY).", frlg: "Pokémon Center outside Rock Tunnel (Oak's Aide, 20+ Pokémon caught).", rse: "Granite Cave (2 hidden rocks; one requires Mach Bike)." },
+                { item: "EXP. Share", use: "Shares battle EXP & EVs with the holding Pokémon.", frlg: "Gate between Fuchsia & Route 15 (Oak's Aide, 50+ Pokémon owned).", rse: "Rustboro City: Speak to Mr. Stone after delivering letter to Steven." },
+                { item: "Lucky Egg", use: "Boosts EXP gained by holder by +50%.", frlg: "Wild Chansey (5% held item) in Safari Zone Area 3 (4% encounter rate).", rse: "None (must trade from FRLG)." },
+                { item: "Macho Brace", use: "Doubles EVs gained from battle (halves Speed in battle; does not affect Vitamins).", frlg: "Viridian City Gym: Use Itemfinder on spot where Giovanni stood.", rse: "Route 111: Defeat all trainers in the Winstrate family's yellow house." },
+                { item: "VS. Seeker", use: "Key Item allowing repeatable trainer rematches.", frlg: "Vermilion City Pokémon Center (person left of counter).", rse: "None (use Match Call)." }
+            ],
+            thiefItems: [
+                { item: "Dragon Scale", source: "Wild Bagon, Horsea, Dratini, Dragonair" },
+                { item: "King's Rock", source: "Wild Hariyama" },
+                { item: "Metal Coat", source: "Wild Magnemite / Magneton in New Mauville (5%)" },
+                { item: "Light Ball", source: "Wild Pikachu" },
+                { item: "Black Belt", source: "Black Belt Nob's Machamp (Route 115, 5th+ battle)" },
+                { item: "Dragon Fang", source: "Dragon Tamer Nicholas's Shelgon" },
+                { item: "Hard Stone / Soft Sand", source: "Wild Aron (Hard Stone) / Wild Trapinch (Soft Sand)" },
+                { item: "Sharp Beak / Twisted Spoon", source: "Wild Doduo & Dodrio / Wild Abra & Kadabra" },
+                { item: "Spell Tag / Silver Powder", source: "Wild Duskull & Shuppet / Bug Maniac Jeffrey's Masquerain (Route 120)" },
+                { item: "Nugget / Heart Scale", source: "Wild Meowth, Grimer, Muk, Route 104 Linoone trainers / Wild Luvdisc" }
+            ],
+            pickupEmerald: [
+                { level: "1–10", p30: "Potion", p10: "Antidote, Super Potion, Great Ball, Repel, Escape Rope, X Attack", p4: "Full Heal, Ultra Ball, Hyper Potion", p1: "Rare Candy, Protein, King's Rock" },
+                { level: "11–20", p30: "Antidote", p10: "Super Potion, Great Ball, Repel, Escape Rope, X Attack, Full Heal", p4: "Ultra Ball, Hyper Potion, Rare Candy", p1: "Protein, King's Rock, Full Restore" },
+                { level: "21–30", p30: "Super Potion", p10: "Great Ball, Repel, Escape Rope, X Attack, Full Heal, Ultra Ball", p4: "Hyper Potion, Rare Candy, Protein", p1: "King's Rock, Full Restore, Ether" },
+                { level: "31–40", p30: "Great Ball", p10: "Repel, Escape Rope, X Attack, Full Heal, Ultra Ball, Hyper Potion", p4: "Rare Candy, Protein, Revive", p1: "Full Restore, Ether, White Herb" },
+                { level: "41–50", p30: "Repel", p10: "Escape Rope, X Attack, Full Heal, Ultra Ball, Hyper Potion, Rare Candy", p4: "Protein, Revive, HP Up", p1: "Ether, White Herb, TM44 Rest" },
+                { level: "51–60", p30: "Escape Rope", p10: "X Attack, Full Heal, Ultra Ball, Hyper Potion, Rare Candy, Protein", p4: "Revive, HP Up, Full Restore", p1: "White Herb, TM44 Rest, Elixir" },
+                { level: "61–70", p30: "X Attack", p10: "Full Heal, Ultra Ball, Hyper Potion, Rare Candy, Protein, Revive", p4: "HP Up, Full Restore, Max Revive", p1: "TM44 Rest, Elixir, TM01 Focus Punch" },
+                { level: "71–80", p30: "Full Heal", p10: "Ultra Ball, Hyper Potion, Rare Candy, Protein, Revive, HP Up", p4: "Full Restore, Max Revive, PP Up", p1: "Elixir, TM01 Focus Punch, Leftovers" },
+                { level: "81–90", p30: "Ultra Ball", p10: "Hyper Potion, Rare Candy, Protein, Revive, HP Up, Full Restore", p4: "Max Revive, PP Up, Max Elixir", p1: "TM01 Focus Punch, Leftovers, TM26 Earthquake" },
+                { level: "91–100", p30: "Hyper Potion", p10: "Rare Candy, Protein, Revive, HP Up, Full Restore, Max Revive", p4: "PP Up, Max Elixir, Nugget", p1: "Leftovers, TM26 Earthquake, King's Rock" }
+            ],
+            evSpots: [
+                { stat: "HP", vitamin: "HP Up", berry: "Pomeg (-10)", frlgWild: "Three Island Cave by Ferry: Dunsparce (+1, 100%)", rseWild: "Petalburg City (Surf): Marill (+2, 100%)", trainers: "FRLG Route 8: Twins Eli & Anne (Clefairy/Jigglypuff +2 ea), Lass Julia (2x Clefairy +2 ea)" },
+                { stat: "Attack", vitamin: "Protein", berry: "Kelpsy (-10)", frlgWild: "Mt. Moon Intermediate Floors: Paras (+1, 100%)", rseWild: "Mt. Pyre: Shuppet (+1, 100%)", trainers: "FRLG One Island Hot Spring: Mik & Kia, Hugh, Shea (Machoke +2, Machamp +3, Primeape +2). Avoid Hitmonchan (+SpD)." },
+                { stat: "Defense", vitamin: "Iron", berry: "Qualot (-10)", frlgWild: "Route 21 (Grass): Tangela (+1, 100%)", rseWild: "Magma Hideout: Geodude (+1), Graveler (+2), Torkoal (+2) (100% combined)", trainers: "N/A (Use wild spots)" },
+                { stat: "Sp. Atk", vitamin: "Calcium", berry: "Hondew (-10)", frlgWild: "Pokémon Tower (Lavender Town): Gastly (+1), Haunter (+2) (91%)", rseWild: "Route 113: Spinda (+1), Slugma (+1) (95%)", trainers: "FRLG Route 11: Bernie (3x Magneton +2 ea). Five Island Resort Gorgeous: 2x Mareep + Flaaffy (+4 total)." },
+                { stat: "Sp. Def", vitamin: "Zinc", berry: "Grepa (-10)", frlgWild: "Almost any Surfing spot: Tentacool (+1)", rseWild: "Surfing: Tentacool (+1); Route 114: Lotad (+1), Lombre (+2), Swablu (+1)", trainers: "N/A (Use Surfing Tentacool)" },
+                { stat: "Speed", vitamin: "Carbos", berry: "Tamato (-10)", frlgWild: "Route 1: Pidgey (+1), Rattata (+1) (100%)", rseWild: "Route 118: Zigzagoon/Electrike/Wingull (+1), Linoone/Manectric (+2) (99%)", trainers: "FRLG Route 15: Picnicker Becky (2x Raichu +3 ea, needs Cut)." }
+            ]
+        };
+
+        // =========================================================================
+        // 3. DITTO PERFECT IV TABLE DATA (FROM DITTO IVS PDF)
+        // =========================================================================
+        const DITTO_IV_TABLE = [
+            { lvl: 23, hp: 62, neuStat: 34, neuIv: "31", benStat: 37, benIv: "31", hinStat: 30, hinIv: "31" },
+            { lvl: 25, hp: 66, neuStat: 36, neuIv: "28-31", benStat: 39, benIv: "28-31", hinStat: 32, hinIv: "28-31" },
+            { lvl: 30, hp: 78, neuStat: 43, neuIv: "31", benStat: 47, benIv: "31", hinStat: 38, hinIv: "31" },
+            { lvl: 38, hp: 96, neuStat: 53, neuIv: "31", benStat: 58, benIv: "31", hinStat: 47, hinIv: "31" },
+            { lvl: 39, hp: 98, neuStat: 54, neuIv: "30-31", benStat: 59, benIv: "30-31", hinStat: 48, hinIv: "30-31" },
+            { lvl: 40, hp: 100, neuStat: 55, neuIv: "29-31", benStat: 60, benIv: "29-31", hinStat: 49, hinIv: "29-31" },
+            { lvl: 41, hp: 103, neuStat: 57, neuIv: "31", benStat: 62, benIv: "31", hinStat: 51, hinIv: "31" },
+            { lvl: 42, hp: 105, neuStat: 58, neuIv: "31", benStat: 63, benIv: "31", hinStat: 52, hinIv: "31" },
+            { lvl: 43, hp: 107, neuStat: 59, neuIv: "30-31", benStat: 64, benIv: "30-31", hinStat: 53, hinIv: "30-31" },
+            { lvl: 44, hp: 109, neuStat: 60, neuIv: "30-31", benStat: 66, benIv: "29-31", hinStat: 54, hinIv: "29-31" },
+            { lvl: 45, hp: 112, neuStat: 62, neuIv: "31", benStat: 68, benIv: "31", hinStat: 55, hinIv: "31" },
+            { lvl: 52, hp: 128, neuStat: 71, neuIv: "31", benStat: 78, benIv: "31", hinStat: 63, hinIv: "29-31" },
+            { lvl: 53, hp: 130, neuStat: 72, neuIv: "31", benStat: 79, benIv: "31", hinStat: 64, hinIv: "31" },
+            { lvl: 54, hp: 132, neuStat: 73, neuIv: "30-31", benStat: 80, benIv: "30-31", hinStat: 65, hinIv: "30-31" },
+            { lvl: 55, hp: 134, neuStat: 74, neuIv: "30-31", benStat: 81, benIv: "30-31", hinStat: 66, hinIv: "30-31" },
+            { lvl: 56, hp: 137, neuStat: 76, neuIv: "31", benStat: 83, benIv: "31", hinStat: 68, hinIv: "31" },
+            { lvl: 57, hp: 139, neuStat: 77, neuIv: "31", benStat: 84, benIv: "31", hinStat: 69, hinIv: "31" },
+            { lvl: 58, hp: 141, neuStat: 78, neuIv: "30-31", benStat: 85, benIv: "30-31", hinStat: 70, hinIv: "30-31" },
+            { lvl: 59, hp: 143, neuStat: 79, neuIv: "30-31", benStat: 86, benIv: "30-31", hinStat: 71, hinIv: "30-31" },
+            { lvl: 60, hp: 146, neuStat: 81, neuIv: "31", benStat: 89, benIv: "31", hinStat: 72, hinIv: "29-31" },
+            { lvl: 61, hp: 148, neuStat: 82, neuIv: "31", benStat: 90, benIv: "31", hinStat: 73, hinIv: "31" },
+            { lvl: 62, hp: 150, neuStat: 83, neuIv: "30-31", benStat: 91, benIv: "30-31", hinStat: 74, hinIv: "30-31" },
+            { lvl: 63, hp: 153, neuStat: 85, neuIv: "31", benStat: 93, benIv: "31", hinStat: 76, hinIv: "31" },
+            { lvl: 64, hp: 155, neuStat: 86, neuIv: "31", benStat: 94, benIv: "31", hinStat: 77, hinIv: "31" },
+            { lvl: 65, hp: 157, neuStat: 87, neuIv: "31", benStat: 95, benIv: "31", hinStat: 78, hinIv: "31" },
+            { lvl: 66, hp: 159, neuStat: 88, neuIv: "30-31", benStat: 96, benIv: "30-31", hinStat: 79, hinIv: "30-31" },
+            { lvl: 67, hp: 162, neuStat: 90, neuIv: "31", benStat: 99, benIv: "31", hinStat: 81, hinIv: "31" }
+        ];
+
+        // =========================================================================
+        // 4. BATTLE FRONTIER ROSTER DATASET (EXTRACTED FROM PDF)
+        // =========================================================================
+        const BATTLE_FRONTIER_RAW = [
+            [1,"Abra",1,"Lonely","TwistedSpoon","Mimic, Metronome, Flash, Seismic Toss","Synchronize / Inner Focus","255/0/0/0/0/255","254/83/59/246/146/279",279,"132/44/31/125/75/142",142],
+            [2,"Absol",1,"Adamant","BrightPowder","Razor Wind, Bite, Quick Attack, Future Sight","Pressure","255/255/0/0/0/0","334/394/156/167/156/186",186,"172/200/80/85/80/95",95],
+            [3,"Absol",2,"Adamant","Choice Band","Shadow Ball, Double-Edge, Aerial Ace, Iron Tail","Pressure","0/255/0/0/0/255","271/394/156/167/156/249",249,"140/200/80/85/80/127",127],
+            [4,"Aerodactyl",1,"Adamant","King's Rock","AncientPower, DragonBreath, Aerial Ace, Roar","Rock Head / Pressure","170/170/0/0/0/170","343/316/166/140/186/338",338,"176/161/85/72/95/171",171],
+            [5,"Aerodactyl",2,"Adamant","Choice Band","Hyper Beam, Earthquake, Aerial Ace, AncientPower","Rock Head / Pressure","170/170/0/0/0/170","343/316/166/140/186/338",338,"176/161/85/72/95/171",171],
+            [6,"Aerodactyl",3,"Hardy","King's Rock","Double-Edge, Rock Slide, Fire Blast, Dragon Claw","Rock Head / Pressure","0/255/0/255/0/0","301/309/166/219/186/296",296,"155/157/85/112/95/150",150],
+            [7,"Aerodactyl",4,"Hardy","King's Rock","Double-Edge, Earthquake, Bite, Fire Blast","Rock Head / Pressure","0/255/0/255/0/0","301/309/166/219/186/296",296,"155/157/85/112/95/150",150],
+            [8,"Aggron",1,"Adamant","Quick Claw","Earthquake, Iron Tail, Roar, Aerial Ace","Sturdy / Rock Head","255/255/0/0/0/0","344/350/396/140/156/136",136,"177/178/200/72/80/70",70],
+            [9,"Aggron",2,"Adamant","Scope Lens","Focus Punch, Earthquake, Thunder Wave, Rock Slide","Sturdy / Rock Head","255/255/0/0/0/0","344/350/396/140/156/136",136,"177/178/200/72/80/70",70],
+            [10,"Aggron",3,"Modest","BrightPowder","Thunder, Surf, Blizzard, Fire Blast","Sturdy / Rock Head","255/0/0/255/0/0","344/230/396/240/156/136",136,"177/117/200/123/80/70",70],
+            [11,"Aggron",4,"Adamant","Quick Claw","Double-Edge, Earthquake, Rock Slide, Aerial Ace","Sturdy / Rock Head","255/255/0/0/0/0","344/350/396/140/156/136",136,"177/178/200/72/80/70",70],
+            [12,"Aipom",1,"Relaxed","Silk Scarf","Sand-Attack, Fury Swipes, Agility, Baton Pass","Run Away / Pickup","255/255/0/0/0/0","314/239/160/116/146/185",185,"162/122/83/60/75/94",94],
+            [13,"Alakazam",1,"Modest","Focus Band","Fire Punch, Thunder Punch, Ice Punch, Thunder Wave","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
+            [14,"Alakazam",2,"Modest","Lum Berry","Calm Mind, Psychic, Thunder Wave, Recover","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
+            [15,"Alakazam",3,"Modest","Choice Band","Disable, Trick, Psychic, Skill Swap","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
+            [16,"Alakazam",4,"Modest","BrightPowder","ThunderPunch, Psychic, Fire Punch, Ice Punch","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
+            [17,"Altaria",1,"Docile","Cheri Berry","Dragon Claw, Aerial Ace, Refresh, Body Slam","Natural Cure","255/255/0/0/0/0","354/239/216/176/246/196",196,"182/122/110/90/125/100",100],
+            [18,"Altaria",2,"Bold","Leftovers","Perish Song, DragonBreath, Pursuit, Attract","Natural Cure","170/0/170/0/170/0","333/158/283/176/288/196",196,"171/81/144/90/146/100",100],
+            [19,"Altaria",3,"Adamant","Lum Berry","Sing, Dragon Dance, Earthquake, Aerial Ace","Natural Cure","255/255/0/0/0/0","354/262/216/158/246/196",196,"182/134/110/81/125/100",100],
+            [20,"Altaria",4,"Docile","Shell Bell","Earthquake, Dragon Claw, Ice Beam, Flamethrower","Natural Cure","0/255/0/255/0/0","291/239/216/239/246/196",196,"150/122/110/122/125/100",100],
+            [21,"Ampharos",1,"Relaxed","Magnet","Thunder, Rain Dance, Thunder Wave, Attract","Static","255/0/0/255/0/0","384/186/204/329/216/131",131,"197/95/105/167/110/67",67],
+            [24,"Ampharos",4,"Modest","Lum Berry","Thunderbolt, Fire Punch, Thunder Wave, Reflect","Static","0/0/255/255/0/0","321/167/249/361/216/146",146,"165/85/127/183/110/75",75],
+            [28,"Arcanine",1,"Adamant","King's Rock","Flamethrower, ExtremeSpeed, Crunch, Body Slam","Intimidate / Flash Fire","0/255/0/0/0/255","321/350/196/212/196/289",289,"165/178/100/108/100/147",147],
+            [30,"Arcanine",3,"Modest","White Herb","Overheat, ExtremeSpeed, Crunch, Aerial Ace","Intimidate / Flash Fire","0/0/0/255/0/255","321/230/196/328/196/289",289,"165/117/100/167/100/147",147],
+            [36,"Armaldo",4,"Adamant","Choice Band","Earthquake, Double-Edge, Rock Slide, Aerial Ace","Battle Armor","255/255/0/0/0/0","354/383/236/158/196/126",126,"182/194/120/81/100/65",65],
+            [38,"Articuno",1,"Modest","Lum Berry","Ice Beam, Water Pulse, Icy Wind, Roar","Pressure","0/0/0/255/0/255","321/185/236/317/286/269",269,"165/94/120/161/145/137",137],
+            [39,"Articuno",2,"Impish","Leftovers","Substitute, Toxic, Double Team, Blizzard","Pressure","170/0/170/0/170/0","363/206/305/203/328/206",206,"186/105/155/103/166/105",105],
+            [60,"Blastoise",1,"Modest","Shell Bell","Hydro Pump, Rain Dance, Seismic Toss, Bite","Torrent","255/0/0/255/0/0","362/181/236/295/246/192",192,"186/93/120/150/125/98",98],
+            [66,"Blaziken",3,"Hardy","Salac Berry","Overheat, Earthquake, Endure, Reversal","Blaze","0/255/0/0/0/255","301/339/176/256/176/259",259,"155/172/90/130/90/132",132],
+            [67,"Blaziken",4,"Hardy","White Herb","Overheat, Earthquake, Rock Slide, ThunderPunch","Blaze","0/255/0/255/0/0","301/339/176/319/176/196",196,"155/172/90/162/90/100",100],
+            [68,"Blissey",1,"Bold","BrightPowder","Toxic, Double Team, Softboiled, Sing","Natural Cure / Serene Grace","0/0/255/0/255/0","651/50/130/186/369/146",146,"330/27/68/95/187/75",75],
+            [69,"Blissey",2,"Bold","Leftovers","Seismic Toss, Sing, Attract, Substitute","Natural Cure / Serene Grace","0/0/255/0/255/0","651/50/130/186/369/146",146,"330/27/68/95/187/75",75],
+            [72,"Breloom",1,"Jolly","King's Rock","Headbutt, Mach Punch, Sky Uppercut, Counter","Effect Spore","0/255/0/0/0/255","261/359/196/140/156/262",262,"135/182/100/72/80/134",134],
+            [74,"Breloom",3,"Adamant","Leftovers","Iron Tail, Focus Punch, Attract, Spore","Effect Spore","0/255/0/0/0/255","261/394/196/140/156/239",239,"135/200/100/72/80/122",122],
+            [90,"Charizard",1,"Modest","Focus Band","Fire Blast, Scary Face, Sunny Day, Roar","Blaze","0/0/0/255/0/255","297/183/192/348/206/299",299,"153/94/98/177/105/152",152],
+            [91,"Charizard",2,"Adamant","BrightPowder","Aerial Ace, Dragon Dance, Earthquake, SmokeScreen","Blaze","0/255/0/0/0/255","297/293/192/228/206/299",299,"153/149/98/116/105/152",152],
+            [92,"Charizard",3,"Modest","Lum Berry","Flamethrower, Bite, Dragon Claw, Brick Break","Blaze","0/0/0/255/0/255","297/183/192/348/206/299",299,"153/94/98/177/105/152",152],
+            [103,"Claydol",2,"Calm","Leftovers","Cosmic Power, Double Team, Earthquake, Psychic","Levitate","170/0/170/0/170/0","303/158/288/176/349/186",186,"156/81/146/90/177/95",95],
+            [118,"Cradily",1,"Relaxed","Leftovers","Giga Drain, Rock Slide, Confuse Ray, Barrier","Suction Cups","170/0/170/0/170/0","355/198/299/198/292/109",109,"182/101/152/101/148/57",57],
+            [126,"Crobat",3,"Adamant","Scope Lens","Screech, Double-Edge, Shadow Ball, Air Cutter","Inner Focus","0/255/0/0/0/255","311/306/196/158/196/359",359,"160/156/100/81/100/182",182],
+            [141,"Dodrio",1,"Adamant","Chesto Berry","Drill Peck, Sleep Talk, Tri Attack, Rest","Run Away / Early Bird","0/255/0/0/0/255","261/350/176/140/156/299",299,"135/178/90/72/80/152",152],
+            [147,"Donphan",2,"Jolly","Quick Claw","Earthquake, Rock Tomb, Endure, Flail","Sturdy","0/255/0/0/0/255","321/339/276/140/156/218",218,"165/172/140/72/80/112",112],
+            [152,"Dragonite",1,"Adamant","BrightPowder","Earthquake, Aerial Ace, Dragon Dance, Brick Break","Inner Focus","170/0/170/0/170/0","365/334/268/212/278/196",196,"187/169/136/108/141/100",100],
+            [157,"Dragonite",6,"Modest","Shell Bell","Flamethrower, Thunderbolt, Surf, Dragon Claw","Inner Focus","0/0/0/255/0/255","323/273/226/328/236/259",259,"166/139/115/167/120/132",132],
+            [164,"Dugtrio",1,"Adamant","Soft Sand","Earthquake, Sand Tomb, Tri Attack, Slash","Sand Veil / Arena Trap","0/255/0/0/0/255","211/284/136/122/176/339",339,"110/145/70/63/90/172",172],
+            [170,"Dusclops",1,"Impish","Leftovers","Confuse Ray, Will-O-Wisp, Seismic Toss, Pain Split","Pressure","170/0/170/0/170/0","263/176/371/140/338/86",86,"136/90/188/72/171/45",45],
+            [188,"Entei",1,"Modest","Chesto Berry","Flamethrower, Double Team, Calm Mind, Rest","Pressure","0/0/0/255/0/255","371/239/206/306/186/299",299,"190/121/105/156/95/152",152],
+            [196,"Espeon",3,"Modest","Lum Berry","Psychic, Wish, Reflect, Bite","Synchronize","0/0/0/255/0/255","271/149/156/394/226/319",319,"140/76/80/200/115/162",162],
+            [222,"Flygon",1,"Adamant","BrightPowder","Earthquake, Steel Wing, Faint Attack, Facade","Levitate","0/255/0/0/0/255","301/328/196/176/196/299",299,"155/167/100/90/100/152",152],
+            [234,"Gardevoir",3,"Modest","Lum Berry","Psychic, Ice Punch, Fire Punch, Magical Leaf","Synchronize / Trace","0/0/0/255/0/255","277/149/166/383/266/259",259,"143/76/85/194/135/132",132],
+            [237,"Gardevoir",6,"Timid","Lum Berry","Thunderbolt, Psychic, Will-O-Wisp, Destiny Bond","Synchronize / Trace","255/0/0/0/0/255","340/149/166/286/266/284",284,"175/76/85/145/135/145",145],
+            [241,"Gengar",1,"Timid","Leftovers","Hypnosis, Dream Eater, Confuse Ray, Attract","Levitate","170/0/0/170/0/170","303/149/156/338/186/327",327,"156/76/80/171/95/166",166],
+            [245,"Gengar",5,"Modest","BrightPowder","Psychic, Shadow Ball, Thunderbolt, Fire Punch","Levitate","0/0/0/255/0/255","261/149/156/394/186/319",319,"135/76/80/200/95/162",162],
+            [289,"Gyarados",4,"Adamant","Chesto Berry","Earthquake, Return, Dragon Dance, Rest","Intimidate","170/0/170/0/170/0","373/314/236/140/278/198",198,"191/160/120/72/141/101",101],
+            [292,"Hariyama",3,"Adamant","Quick Claw","Cross Chop, Earthquake, Rock Slide, Facade","Thick Fat / Guts","255/255/0/0/0/0","492/372/156/104/156/136",136,"251/189/80/54/80/70",70],
+            [297,"Heracross",2,"Jolly","Lum Berry","Megahorn, Earthquake, Attract, Bulk Up","Swarm / Guts","255/0/0/0/0/255","364/286/186/104/226/295",295,"187/145/95/54/115/150",150],
+            [298,"Heracross",3,"Adamant","BrightPowder","Megahorn, Earthquake, Rock Slide, Brick Break","Swarm / Guts","0/255/0/0/0/255","301/383/186/104/226/269",269,"155/194/95/54/115/137",137],
+            [310,"Houndoom",2,"Modest","Lum Berry","Fire Blast, Crunch, Roar, Rest","Early Bird / Flash Fire","0/0/0/255/0/255","291/194/136/350/196/289",289,"150/99/70/178/100/147",147],
+            [326,"Jolteon",1,"Modest","Cheri Berry","Thunderbolt, Thunder Wave, Protect, Attract","Volt Absorb","0/0/0/255/0/255","271/149/156/350/226/359",359,"140/76/80/178/115/182",182],
+            [329,"Jolteon",4,"Timid","King's Rock","Thunderbolt, Thunder Wave, Bite, Shadow Ball","Volt Absorb","0/0/0/255/0/255","271/149/156/319/226/394",394,"140/76/80/162/115/200",200],
+            [344,"Kangaskhan",3,"Jolly","Salac Berry","Reversal, Earthquake, Endure, Thunderbolt","Early Bird","0/255/0/0/0/255","351/289/196/104/196/306",306,"180/147/100/54/100/156",156],
+            [348,"Kingdra",1,"Modest","Lum Berry","Hydro Pump, DragonBreath, Icy Wind, Attract","Swift Swim","255/0/0/255/0/0","354/203/226/317/226/206",206,"182/103/115/161/115/105",105],
+            [366,"Lapras",4,"Modest","Lum Berry","Ice Beam, Psychic, Thunderbolt, Surf","Water Absorb / Shell Armor","255/0/0/255/0/0","464/185/196/295/226/156",156,"237/94/100/150/115/80",80],
+            [372,"Latias",1,"Modest","Lum Berry","Psychic, Thunderbolt, Ice Beam, Dragon Claw","Levitate","255/0/0/255/0/0","364/176/216/350/296/256",256,"187/90/110/178/150/130",130],
+            [380,"Latios",1,"Modest","Lum Berry","Thunderbolt, Ice Beam, Psychic, Dragon Claw","Levitate","255/0/0/255/0/0","364/194/196/394/256/256",256,"187/99/100/200/130/130",130],
+            [384,"Latios",5,"Modest","BrightPowder","Thunder Wave, Calm Mind, Dragon Claw, Recover","Levitate","170/0/170/0/170/0","343/194/238/325/298/256",256,"176/99/121/165/151/130",130],
+            [399,"Ludicolo",2,"Modest","Shell Bell","Surf, ThunderPunch, Ice Beam, Fire Punch","Swift Swim / Rain Dish","255/0/0/255/0/0","364/158/176/306/236/176",176,"187/81/90/156/120/90",90],
+            [400,"Ludicolo",3,"Bold","Leftovers","Leech Seed, Double Team, Giga Drain, Rain Dance","Swift Swim / Rain Dish","170/0/170/0/170/0","343/158/239/216/278/176",176,"176/81/122/110/141/90",90],
+            [405,"Machamp",1,"Adamant","Scope Lens","Rock Slide, Cross Chop, Counter, Scary Face","Guts","255/255/0/0/0/0","384/394/196/149/206/146",146,"197/200/100/76/105/75",75],
+            [428,"Manectric",1,"Modest","Magnet","Thunderbolt, Flash, Quick Attack, Roar","Static / Lightningrod","0/0/0/255/0/255","281/167/156/339/156/309",309,"145/85/80/172/80/157",157],
+            [439,"Marowak",3,"Adamant","Thick Club","Rock Slide, Swords Dance, Earthquake, Brick Break","Rock Head / Lightningrod","0/255/0/0/0/255","261/284/256/122/196/189",189,"135/145/130/63/100/97",97],
+            [456,"Metagross",1,"Adamant","Leftovers","Aerial Ace, Light Screen, Meteor Mash, Facade","Clear Body","0/170/0/0/170/170","301/382/296/203/258/218",218,"155/194/150/103/131/111",111],
+            [460,"Metagross",5,"Jolly","Quick Claw","Explosion, Earthquake, Rock Slide, Brick Break","Clear Body","170/170/0/0/0/170","343/348/296/203/216/239",239,"176/176/150/103/110/122",122],
+            [463,"Metagross",8,"Adamant","Quick Claw","Earthquake, Meteor Mash, Brick Break, Explosion","Clear Body","170/170/0/0/0/170","343/382/296/203/216/218",218,"176/194/150/103/110/111",111],
+            [470,"Milotic",2,"Modest","Focus Band","Safeguard, Mirror Coat, Ice Beam, Surf","Marvel Scale","255/0/0/255/0/0","394/140/194/328/286/198",198,"202/72/99/167/145/101",101],
+            [472,"Milotic",4,"Modest","Leftovers","Surf, Ice Beam, Recover, Mirror Coat","Marvel Scale","0/0/170/170/170/0","331/140/236/305/328/198",198,"170/72/120/155/166/101",101],
+            [485,"Moltres",3,"Modest","Chesto Berry","Double Team, Fire Blast, Sunny Day, Rest","Pressure","0/0/0/255/0/255","321/212/216/383/206/279",279,"165/108/110/194/105/142",142],
+            [502,"Nidoking",2,"Adamant","Shell Bell","Mega Kick, Earthquake, Shadow Ball, Brick Break","Poison Point","255/255/0/0/0/0","366/311/190/185/186/206",206,"188/158/97/94/95/105",105],
+            [567,"Porygon2",4,"Modest","BrightPowder","Psychic, Ice Beam, Thunderbolt, Recover","Trace","255/0/0/255/0/0","374/176/216/339/226/156",156,"192/90/110/172/115/80",80],
+            [585,"Raikou",1,"Modest","Chesto Berry","Thunderbolt, Thunder Wave, Calm Mind, Rest","Pressure","0/0/0/255/0/255","321/185/186/361/236/329",329,"165/94/95/183/120/167",167],
+            [599,"Regice",1,"Modest","Chesto Berry","Ice Beam, Thunderbolt, Amnesia, Rest","Clear Body","255/0/0/255/0/0","364/122/236/328/436/136",136,"187/63/120/167/220/70",70],
+            [605,"Regirock",1,"Adamant","White Herb","Earthquake, Rock Slide, Explosion, Superpower","Clear Body","255/255/0/0/0/0","364/328/436/122/236/136",136,"187/167/220/63/120/70",70],
+            [614,"Registeel",4,"Impish","Leftovers","AncientPower, Earthquake, Double Team, Thunder Wave","Clear Body","170/0/170/0/170/0","343/186/415/167/378/136",136,"176/95/210/85/191/70",70],
+            [623,"Rhydon",4,"Adamant","Quick Claw","Megahorn, Earthquake, Rock Slide, Horn Drill","Lightningrod / Rock Head","255/255/0/0/0/0","414/394/276/113/126/116",116,"212/200/140/58/65/60",60],
+            [632,"Salamence",4,"Adamant","BrightPowder","Double-Edge, Earthquake, Aerial Ace, Dragon Dance","Intimidate","255/255/0/0/0/0","394/405/196/230/196/236",236,"202/205/100/117/100/120",120],
+            [635,"Salamence",7,"Modest","Lum Berry","Flamethrower, Crunch, Brick Break, Dragon Claw","Intimidate","0/0/0/255/0/255","331/275/196/350/196/299",299,"170/139/100/178/100/152",152],
+            [640,"Sceptile",1,"Modest","Leftovers","Aerial Ace, Leech Seed, Leaf Blade, Detect","Overgrow","0/0/0/255/0/255","281/185/166/339/206/339",339,"145/94/85/172/105/172",172],
+            [645,"Scizor",2,"Adamant","Quick Claw","Silver Wind, Steel Wing, Swords Dance, Light Screen","Swarm","0/255/0/0/255/0","281/394/236/131/259/166",166,"145/200/120/67/132/85",85],
+            [673,"Shuckle",2,"Careful","Leftovers","Sandstorm, Dig, Double Team, Flash","Sturdy","0/0/255/0/255/0","181/56/559/50/614/46",46,"95/30/282/27/310/25",25],
+            [679,"Skarmory",2,"Careful","BrightPowder","Spikes, Roar, Drill Peck, Toxic","Keen Eye / Sturdy","170/170/0/0/170/0","313/238/316/104/239/176",176,"161/121/160/54/122/90",90],
+            [686,"Slaking",3,"Adamant","Choice Band","Shadow Ball, Earthquake, Aerial Ace, Brick Break","Truant","0/0/255/0/255/0","441/391/299/203/229/236",236,"225/198/152/103/117/120",120],
+            [704,"Snorlax",2,"Adamant","Chesto Berry","Earthquake, Rock Slide, Curse, Rest","Immunity / Thick Fat","170/0/170/0/170/0","503/281/208/149/298/96",96,"256/143/106/76/151/50",50],
+            [708,"Snorlax",6,"Adamant","Leftovers","Shadow Ball, Earthquake, Brick Break, Counter","Immunity / Thick Fat","0/255/255/0/0/0","461/350/229/149/256/96",96,"235/178/117/76/130/50",50],
+            [725,"Starmie",3,"Modest","Lum Berry","Psychic, Thunderbolt, Ice Beam, Recover","Illuminate / Natural Cure","0/0/0/255/0/255","261/167/206/328/206/329",329,"135/85/105/167/105/167",167],
+            [738,"Suicune",1,"Modest","Chesto Berry","Surf, Double Team, Calm Mind, Rest","Pressure","0/0/0/255/0/255","341/167/266/306/266/269",269,"175/85/135/156/135/137",137],
+            [751,"Swampert",1,"Adamant","Lum Berry","Earthquake, Counter, Rest, Curse","Torrent","170/0/170/0/170/0","383/281/258/185/258/156",156,"196/143/131/94/131/80",80],
+            [753,"Swampert",3,"Brave","Shell Bell","Earthquake, Surf, Ice Beam, Counter","Torrent","0/255/0/255/0/0","341/350/216/269/216/140",140,"175/178/110/137/110/72",72],
+            [761,"Tauros",1,"Adamant","Persim Berry","Earthquake, Thrash, Swagger, Facade","Intimidate","0/255/0/0/0/255","291/328/226/104/176/319",319,"150/167/115/54/90/162",162],
+            [782,"Typhlosion",1,"Modest","Focus Band","SmokeScreen, Fire Blast, Sunny Day, Roar","Blaze","0/0/0/255/0/255","297/183/192/348/206/299",299,"153/94/98/177/105/152",152]
+        ];
+
+        // =========================================================================
+        // 5. APP STATE & INITIALIZATION
+        // =========================================================================
+        let activeModule = 'natures'; // 'natures' | 'postgame' | 'ditto' | 'frontier'
+        let activeGame = 'FRLG';
+        let currentView = 'cards';
+        let searchQuery = '';
+        let statFilter = 'ALL';
+
+        // Post-Game Sub-state
+        let activePgTab = 'tms';
+        let pgSearchQuery = '';
+
+        // Battle Frontier Sub-state
+        let bfSearchQuery = '';
+        let bfSelectedNature = 'ALL';
+        let bfPage = 1;
+        const BF_PER_PAGE = 25;
+
+        // DOM Elements
+        const appBody = document.getElementById('appBody');
+        const gameBadge = document.getElementById('gameBadge');
+        const masterTabs = document.querySelectorAll('.master-tab');
+        const naturesControls = document.getElementById('naturesControls');
+
+        // Module 1 Elements
+        const tabFRLG = document.getElementById('tabFRLG');
+        const tabRSE = document.getElementById('tabRSE');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const btnCardsView = document.getElementById('btnCardsView');
+        const btnMatrixView = document.getElementById('btnMatrixView');
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const specialSection = document.getElementById('specialSection');
+        const cardsViewContainer = document.getElementById('cardsViewContainer');
+        const matrixViewContainer = document.getElementById('matrixViewContainer');
+        const matrixGrid = document.getElementById('matrixGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resetAllBtn = document.getElementById('resetAllBtn');
+
+        // =========================================================================
+        // 6. MODULE SWITCHING CONTROLLER
+        // =========================================================================
+        function switchModule(modName) {
+            activeModule = modName;
+            ['natures', 'postgame', 'ditto', 'frontier'].forEach(m => {
+                document.getElementById(`module-${m}`).classList.toggle('hidden', m !== modName);
+            });
+            naturesControls.classList.toggle('hidden', modName !== 'natures');
+
+            masterTabs.forEach(btn => {
+                if (btn.dataset.module === modName) {
+                    btn.className = 'master-tab active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition shrink-0';
+                } else {
+                    btn.className = 'master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0';
+                }
+            });
+
+            if (modName === 'natures') updateNaturesUI();
+            if (modName === 'postgame') renderPostGameSection();
+            if (modName === 'ditto') renderDittoTable();
+            if (modName === 'frontier') renderFrontierTable();
+        }
+
+        masterTabs.forEach(btn => {
+            btn.addEventListener('click', () => switchModule(btn.dataset.module));
+        });
+
+        // =========================================================================
+        // 7. MODULE 1 LOGIC: BEST NATURES (FRLG & RSE)
+        // =========================================================================
+        function getSpriteHtml(pokemon, sizeClass = "w-8 h-8") {
+            const folder = GAME_DATA[activeGame].spriteFolder;
+            const primaryUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/${folder}/${pokemon.id}.png`;
+            const secondaryUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+            return `<img src="${primaryUrl}" alt="${pokemon.name}" loading="lazy" 
+                onerror="if(this.src !== '${secondaryUrl}'){this.src='${secondaryUrl}';}else{this.src='https://placehold.co/40x40/1e293b/94a3b8?text=${pokemon.id}';}" 
+                class="${sizeClass} object-contain sprite-img shrink-0">`;
+        }
+
+        function highlightText(text, query) {
+            if (!query) return text;
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="bg-amber-400/30 text-amber-200 rounded px-0.5">$1</mark>');
+        }
+
+        function renderSpecialBanner() {
+            const data = GAME_DATA[activeGame];
+            const query = searchQuery.toLowerCase().trim();
+
+            if (statFilter !== 'ALL' && statFilter !== 'Special') {
+                specialSection.classList.add('hidden');
+                return;
+            }
+
+            let html = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">`;
+            let hasVisibleSpecial = false;
+
+            data.specialHighlights.forEach(group => {
+                const filteredItems = group.items.filter(item =>
+                    !query ||
+                    item.name.toLowerCase().includes(query) ||
+                    (item.note && item.note.toLowerCase().includes(query)) ||
+                    group.title.toLowerCase().includes(query)
+                );
+
+                if (filteredItems.length === 0) return;
+                hasVisibleSpecial = true;
+
+                const itemsHtml = filteredItems.map(item => `
+                    <div class="flex items-center gap-2.5 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
+                        ${getSpriteHtml(item, "w-9 h-9")}
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-white truncate">${highlightText(item.name, query)}</div>
+                            ${item.note ? `<div class="text-[11px] font-medium text-amber-300/90 truncate">${highlightText(item.note, query)}</div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                html += `
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-md">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">${group.title}</h2>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${group.badgeColor}">
+                                ${group.badge}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (hasVisibleSpecial) {
+                specialSection.innerHTML = html;
+                specialSection.classList.remove('hidden');
+            } else {
+                specialSection.classList.add('hidden');
+            }
+        }
+
+        function renderCardsView() {
+            cardsViewContainer.innerHTML = '';
+            const query = searchQuery.toLowerCase().trim();
+            const gameMap = GAME_DATA[activeGame].byNature;
+            let visibleCards = 0;
+
+            if (statFilter === 'Special') {
+                emptyState.classList.add('hidden');
+                return;
+            }
+
+            const displayOrder = [
+                "Adamant", "Modest", "Timid", "Jolly",
+                "Lonely", "Brave", "Naughty",
+                "Mild", "Quiet", "Rash",
+                "Hasty", "Naive",
+                "Bold", "Relaxed", "Impish", "Lax",
+                "Calm", "Gentle", "Sassy", "Careful",
+                "Hardy", "Docile", "Serious", "Bashful", "Quirky"
+            ];
+
+            displayOrder.forEach(natureName => {
+                const meta = NATURES_META.find(n => n.name === natureName);
+                const list = gameMap[natureName] || [];
+
+                if (statFilter !== 'ALL' && meta.plus !== statFilter) return;
+
+                const natureMatches = meta.name.toLowerCase().includes(query);
+                const matchingPokemon = list.filter(p =>
+                    p.name.toLowerCase().includes(query) ||
+                    (p.note && p.note.toLowerCase().includes(query)) ||
+                    natureMatches
+                );
+
+                if (matchingPokemon.length === 0 && !natureMatches) return;
+                if (list.length === 0 && !query) return;
+
+                visibleCards++;
+
+                const card = document.createElement('div');
+                const spanClass = (matchingPokemon.length > 16 && !query) ? 'md:col-span-2 lg:col-span-3' :
+                                  (matchingPokemon.length > 6 && !query) ? 'md:col-span-2' : '';
+
+                card.className = `bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover ${spanClass}`;
+
+                const statBadges = meta.neutral
+                    ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">Neutral</span>`
+                    : `<div class="flex items-center gap-1.5 text-[11px] font-bold">
+                         <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">▲ ${meta.plus}</span>
+                         <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">▼ ${meta.minus}</span>
+                       </div>`;
+
+                const itemsHtml = matchingPokemon.length > 0
+                    ? matchingPokemon.map(p => `
+                        <div class="flex items-center gap-2 bg-slate-800/75 hover:bg-slate-800 border border-slate-700/70 rounded-xl px-2.5 py-1.5 transition group">
+                            ${getSpriteHtml(p, "w-8 h-8 group-hover:scale-110 transition-transform")}
+                            <div class="min-w-0 flex-grow">
+                                <div class="text-xs sm:text-sm font-semibold text-slate-100 truncate">
+                                    ${highlightText(p.name, query)}
+                                </div>
+                                ${p.note ? `<div class="text-[10px] font-medium text-amber-300/90 truncate">${highlightText(p.note, query)}</div>` : ''}
+                            </div>
+                        </div>
+                    `).join('')
+                    : `<p class="text-xs text-slate-500 italic py-2">No Pokémon listed under ${meta.name} for this game.</p>`;
+
+                const gridCols = (matchingPokemon.length > 16 && !query)
+                    ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+                    : (matchingPokemon.length > 6 && !query)
+                        ? 'grid-cols-2 sm:grid-cols-3'
+                        : 'grid-cols-1 sm:grid-cols-2';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+                                    ${highlightText(meta.name, query)}
+                                </h3>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                    ${matchingPokemon.length}
+                                </span>
+                            </div>
+                            ${statBadges}
+                        </div>
+                        <div class="grid ${gridCols} gap-2">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+
+                cardsViewContainer.appendChild(card);
+            });
+
+            const specialVisible = !specialSection.classList.contains('hidden');
+            if (visibleCards === 0 && !specialVisible && currentView === 'cards') {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        function renderMatrixView() {
+            matrixGrid.innerHTML = '';
+            const stats = ["Attack", "Defense", "Speed", "Sp. Atk", "Sp. Def"];
+            const query = searchQuery.toLowerCase().trim();
+            const gameMap = GAME_DATA[activeGame].byNature;
+
+            const corner = document.createElement('div');
+            corner.className = "flex flex-col justify-center items-start p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold";
+            corner.innerHTML = `
+                <div class="text-rose-400 flex items-center gap-1.5 mb-1"><span>▼</span> RAISES</div>
+                <div class="text-sky-400 flex items-center gap-1.5"><span>▶</span> LOWERS</div>
+            `;
+            matrixGrid.appendChild(corner);
+
+            stats.forEach(stat => {
+                const header = document.createElement('div');
+                header.className = "flex items-center justify-center p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sky-400 font-bold text-xs uppercase tracking-wider";
+                header.textContent = `- ${stat}`;
+                matrixGrid.appendChild(header);
+            });
+
+            for (let r = 0; r < 5; r++) {
+                const rowStat = stats[r];
+                const isRowDimmed = (statFilter !== 'ALL' && statFilter !== rowStat);
+
+                const rowHeader = document.createElement('div');
+                rowHeader.className = `flex items-center justify-center p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-rose-400 font-bold text-xs uppercase tracking-wider transition ${isRowDimmed ? 'opacity-25' : ''}`;
+                rowHeader.textContent = `+ ${rowStat}`;
+                matrixGrid.appendChild(rowHeader);
+
+                for (let c = 0; c < 5; c++) {
+                    const meta = NATURES_META[r * 5 + c];
+                    const list = gameMap[meta.name] || [];
+
+                    const matchesSearch = !query ||
+                        meta.name.toLowerCase().includes(query) ||
+                        list.some(p => p.name.toLowerCase().includes(query) || (p.note && p.note.toLowerCase().includes(query)));
+
+                    const isDimmed = isRowDimmed || !matchesSearch;
+                    const borderClass = meta.neutral
+                        ? 'border-amber-400/70 ring-1 ring-amber-400/20'
+                        : 'border-slate-800';
+
+                    const cell = document.createElement('div');
+                    cell.className = `p-2.5 rounded-xl bg-slate-950/60 border ${borderClass} flex flex-col justify-between min-h-[120px] transition ${isDimmed ? 'opacity-20 grayscale' : 'opacity-100'}`;
+
+                    const spritesHtml = list.map(p => {
+                        const isMatch = query && (p.name.toLowerCase().includes(query) || (p.note && p.note.toLowerCase().includes(query)));
+                        const ring = isMatch ? 'ring-2 ring-amber-400 bg-amber-500/20 rounded-lg scale-110 z-10' : '';
+                        const tooltipText = p.note ? `${p.name} (${p.note})` : p.name;
+
+                        return `
+                            <div class="relative group/sprite ${ring}">
+                                ${getSpriteHtml(p, "w-7 h-7")}
+                                <span class="pointer-events-none opacity-0 group-hover/sprite:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-slate-900 text-white text-[10px] font-semibold rounded shadow-xl whitespace-nowrap border border-slate-700 z-20">
+                                    ${tooltipText}
+                                </span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    cell.innerHTML = `
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wide ${meta.neutral ? 'text-amber-300' : 'text-slate-200'}">
+                                ${meta.name}
+                            </span>
+                            ${meta.neutral ? '<span class="text-[9px] font-semibold text-slate-500 uppercase">Neutral</span>' : `<span class="text-[10px] font-bold text-slate-500">${list.length || ''}</span>`}
+                        </div>
+                        <div class="flex flex-wrap gap-1 items-center content-start flex-grow">
+                            ${spritesHtml}
+                        </div>
+                    `;
+
+                    matrixGrid.appendChild(cell);
+                }
+            }
+        }
+
+        function updateNaturesUI() {
+            renderSpecialBanner();
+            if (currentView === 'cards') {
+                cardsViewContainer.classList.remove('hidden');
+                matrixViewContainer.classList.add('hidden');
+                renderCardsView();
+            } else {
+                cardsViewContainer.classList.add('hidden');
+                matrixViewContainer.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                renderMatrixView();
+            }
+        }
+
+        function setGame(game) {
+            activeGame = game;
+            if (game === 'FRLG') {
+                appBody.classList.remove('theme-rse');
+                appBody.classList.add('theme-frlg');
+                tabFRLG.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow';
+                tabRSE.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+                gameBadge.textContent = 'FRLG';
+            } else {
+                appBody.classList.remove('theme-frlg');
+                appBody.classList.add('theme-rse');
+                tabRSE.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-rose-600 via-sky-600 to-emerald-600 text-white shadow';
+                tabFRLG.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+                gameBadge.textContent = 'RSE';
+            }
+            updateNaturesUI();
+        }
+
+        tabFRLG.addEventListener('click', () => setGame('FRLG'));
+        tabRSE.addEventListener('click', () => setGame('RSE'));
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            updateNaturesUI();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            updateNaturesUI();
+        });
+
+        btnCardsView.addEventListener('click', () => {
+            currentView = 'cards';
+            btnCardsView.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white shadow transition';
+            btnMatrixView.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+            updateNaturesUI();
+        });
+
+        btnMatrixView.addEventListener('click', () => {
+            currentView = 'matrix';
+            btnMatrixView.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white shadow transition';
+            btnCardsView.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+            updateNaturesUI();
+        });
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => {
+                    const isSpecial = p.dataset.stat === 'Special';
+                    p.className = isSpecial
+                        ? 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30 transition shrink-0'
+                        : 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0';
+                });
+                pill.className = 'filter-pill active px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-900 transition shrink-0';
+                statFilter = pill.dataset.stat;
+                updateNaturesUI();
+            });
+        });
+
+        resetAllBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            statFilter = 'ALL';
+            filterPills.forEach(p => {
+                if (p.dataset.stat === 'ALL') p.className = 'filter-pill active px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-900 transition shrink-0';
+                else if (p.dataset.stat === 'Special') p.className = 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30 transition shrink-0';
+                else p.className = 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition shrink-0';
+            });
+            updateNaturesUI();
+        });
+
+        // =========================================================================
+        // 8. MODULE 2 LOGIC: POST-GAME & TRAINING COMPENDIUM
+        // =========================================================================
+        const pgSubTabs = document.querySelectorAll('.pg-tab');
+        const pgSearchInput = document.getElementById('pgSearchInput');
+        const pgContentArea = document.getElementById('pgContentArea');
+
+        pgSubTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                pgSubTabs.forEach(t => t.className = 'pg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white shrink-0');
+                tab.className = 'pg-tab active px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shrink-0';
+                activePgTab = tab.dataset.pg;
+                renderPostGameSection();
+            });
+        });
+
+        pgSearchInput.addEventListener('input', (e) => {
+            pgSearchQuery = e.target.value.toLowerCase().trim();
+            renderPostGameSection();
+        });
+
+        function renderPostGameSection() {
+            const q = pgSearchQuery;
+            let html = '';
+
+            if (activePgTab === 'tms') {
+                const tms = POSTGAME_DATA.tms.filter(t => !q || t.id.toLowerCase().includes(q) || t.move.toLowerCase().includes(q) || t.frlg.toLowerCase().includes(q) || t.rse.toLowerCase().includes(q));
+                const tutors = POSTGAME_DATA.tutors.filter(t => !q || t.move.toLowerCase().includes(q) || t.frlg.toLowerCase().includes(q) || t.emerald.toLowerCase().includes(q));
+
+                html += `
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="text-base font-extrabold text-white mb-3">Essential TMs &amp; Locations</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                                        <th class="py-2.5 px-3">TM</th>
+                                        <th class="py-2.5 px-3">Move</th>
+                                        <th class="py-2.5 px-3 text-rose-400">FireRed / LeafGreen</th>
+                                        <th class="py-2.5 px-3 text-emerald-400">Ruby / Sapphire / Emerald</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/70">
+                                    ${tms.map(t => `
+                                        <tr class="hover:bg-slate-800/40">
+                                            <td class="py-2.5 px-3 font-bold text-amber-300">${t.id}</td>
+                                            <td class="py-2.5 px-3 font-bold text-white">${t.move}</td>
+                                            <td class="py-2.5 px-3 text-slate-300">${t.frlg}</td>
+                                            <td class="py-2.5 px-3 text-slate-300">${t.rse}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-base font-extrabold text-white">Move Tutor Locations</h3>
+                            <span class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">Move Tutors do NOT exist in Ruby/Sapphire</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                                        <th class="py-2.5 px-3">Move</th>
+                                        <th class="py-2.5 px-3 text-rose-400">FireRed / LeafGreen (One-Time)</th>
+                                        <th class="py-2.5 px-3 text-emerald-400">Emerald (Repeatable BP / One-Time)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/70">
+                                    ${tutors.map(t => `
+                                        <tr class="hover:bg-slate-800/40">
+                                            <td class="py-2.5 px-3 font-bold text-white">${t.move}</td>
+                                            <td class="py-2.5 px-3 text-slate-300">${t.frlg}</td>
+                                            <td class="py-2.5 px-3 text-slate-300">${t.emerald}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (activePgTab === 'items') {
+                const items = POSTGAME_DATA.keyItems.filter(i => !q || i.item.toLowerCase().includes(q) || i.use.toLowerCase().includes(q) || i.frlg.toLowerCase().includes(q) || i.rse.toLowerCase().includes(q));
+                const thief = POSTGAME_DATA.thiefItems.filter(t => !q || t.item.toLowerCase().includes(q) || t.source.toLowerCase().includes(q));
+
+                html += `
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="text-base font-extrabold text-white mb-3">Important Post-Game &amp; Training Items</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${items.map(i => `
+                                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-extrabold text-amber-300">${i.item}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-300">${i.use}</p>
+                                    <div class="text-[11px] pt-2 border-t border-slate-800/80 space-y-1">
+                                        <div><span class="font-bold text-rose-400">FRLG:</span> <span class="text-slate-400">${i.frlg}</span></div>
+                                        <div><span class="font-bold text-emerald-400">RSE:</span> <span class="text-slate-400">${i.rse}</span></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="text-base font-extrabold text-white">TM46 Thief / Covet Wild Held Item Farming</h3>
+                            <span class="text-xs text-emerald-300">Tip: Lead with a fainted Compound Eyes Butterfree (Emerald ONLY) to boost hold rates!</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            ${thief.map(t => `
+                                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                                    <div class="text-xs font-bold text-sky-300">${t.item}</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">${t.source}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (activePgTab === 'utility') {
+                html += `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                            <h3 class="text-sm font-extrabold text-emerald-400">Optimal Catcher Pokémon</h3>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                                <li><strong class="text-white">Smeargle:</strong> Sketch False Swipe, Spore, Mean Look, Thunder Wave.</li>
+                                <li><strong class="text-white">Breloom / Parasect:</strong> Spore + False Swipe (Egg Move). Beware Effect Spore contact status.</li>
+                                <li><strong class="text-white">Scizor:</strong> High Attack False Swipe + bulk.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                            <h3 class="text-sm font-extrabold text-amber-400">Egg Hatcher (Emerald ONLY)</h3>
+                            <p class="text-xs text-slate-300">Leading your party with <strong class="text-white">Magma Armor</strong> or <strong class="text-white">Flame Body</strong> halves egg hatch steps in Pokémon Emerald.</p>
+                            <p class="text-xs text-slate-400">Users: Slugma, Magcargo, Magmar, Camerupt.</p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                            <h3 class="text-sm font-extrabold text-purple-400">Ditto Capture &amp; Synchronize</h3>
+                            <p class="text-xs text-slate-300">Lead with <strong class="text-white">Synchronize</strong> (Emerald ONLY) for 50% matching nature, or a <strong class="text-white">Magikarp/Feebas holding Smoke Ball</strong> so Ditto transforms into an easy-catch target for Repeat Balls.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">Pickup Ability Drop Tables (10% Chance After Battle)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Users: Meowth, Phanpy, Teddiursa, Zigzagoon, Aipom, Linoone (Best HM Slave: Surf, Strength, Rock Smash, Cut).</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+                                <div class="font-bold text-rose-400 mb-1.5">FireRed / LeafGreen (Any Level)</div>
+                                <div class="space-y-1 text-slate-300">
+                                    <div><span class="text-slate-500 font-bold">30%:</span> Oran Berry</div>
+                                    <div><span class="text-slate-500 font-bold">10%:</span> Cheri, Chesto, Pecha, Rawst, Aspear, Persim Berries</div>
+                                    <div><span class="text-amber-300 font-bold">5%:</span> Nugget, Rare Candy, PP Up, TM10 Hidden Power</div>
+                                    <div><span class="text-purple-300 font-bold">1%:</span> Belue, Durin, Pamtre, Spelon, Watmel Berries</div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+                                <div class="font-bold text-sky-400 mb-1.5">Ruby / Sapphire (Any Level)</div>
+                                <div class="space-y-1 text-slate-300">
+                                    <div><span class="text-slate-500 font-bold">30%:</span> Super Potion</div>
+                                    <div><span class="text-slate-500 font-bold">10%:</span> Ultra Ball, Full Restore, Full Heal, Nugget, Revive, Rare Candy</div>
+                                    <div><span class="text-amber-300 font-bold">5%:</span> Protein, PP Up</div>
+                                    <div><span class="text-purple-300 font-bold">4% / 1%:</span> King's Rock (4%) • Ether (1%)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Emerald Level-Based Pickup Table</h4>
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                                        <th class="py-2 px-3">Level</th>
+                                        <th class="py-2 px-3">30%</th>
+                                        <th class="py-2 px-3">10% Pool</th>
+                                        <th class="py-2 px-3">4% Pool</th>
+                                        <th class="py-2 px-3 text-amber-300">1% Rare Pool</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/70">
+                                    ${POSTGAME_DATA.pickupEmerald.map(r => `
+                                        <tr class="hover:bg-slate-800/40">
+                                            <td class="py-2 px-3 font-bold text-white">${r.level}</td>
+                                            <td class="py-2 px-3 text-slate-300">${r.p30}</td>
+                                            <td class="py-2 px-3 text-slate-300">${r.p10}</td>
+                                            <td class="py-2 px-3 text-slate-300">${r.p4}</td>
+                                            <td class="py-2 px-3 font-semibold text-amber-300">${r.p1}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (activePgTab === 'breeding') {
+                html += `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+                            <h3 class="text-base font-extrabold text-white">Gen III Breeding Rules &amp; Mechanics</h3>
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
+                                <li><strong class="text-white">Day Care Locations:</strong> RSE Route 117 • FRLG Four Island (Route 5 only holds 1 Pokémon).</li>
+                                <li><strong class="text-white">Species &amp; Moves:</strong> Female determines hatched species; Male passes Egg Moves. Genderless Pokémon (e.g., Beldum) breed ONLY with Ditto.</li>
+                                <li><strong class="text-emerald-400">Everstone (Emerald ONLY):</strong> 50% chance to pass Nature when held by Female or Ditto. If both are in Day Care, Ditto takes priority.</li>
+                                <li><strong class="text-amber-300">Step-by-Step Workflow:</strong>
+                                    <ol class="list-decimal pl-4 mt-1 space-y-1 text-slate-400">
+                                        <li>Breed Male with desired Egg Moves + target IVs.</li>
+                                        <li>Breed Female (or Ditto) with target Nature + target IVs.</li>
+                                        <li>Give Everstone to the Nature parent (in Emerald) and swap offspring as IVs improve.</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+                            <h3 class="text-base font-extrabold text-white">Emerald Battle Frontier IV Judge Quotes</h3>
+                            <p class="text-xs text-slate-400">Located in the house north of the Battle Frontier Pokémon Center. Talk multiple times if tied for highest IV.</p>
+                            <div class="space-y-2 text-xs">
+                                <div class="font-bold text-emerald-400 uppercase text-[11px]">Overall IV Sum (0–186)</div>
+                                <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 space-y-1">
+                                    <div class="flex justify-between"><span>"Average ability"</span><span class="font-bold text-slate-400">0 – 90</span></div>
+                                    <div class="flex justify-between"><span>"Better-than-average ability"</span><span class="font-bold text-sky-300">91 – 120</span></div>
+                                    <div class="flex justify-between"><span>"Quite impressive in ability!"</span><span class="font-bold text-emerald-300">121 – 150</span></div>
+                                    <div class="flex justify-between"><span>"Wonderfully outstanding in ability!"</span><span class="font-bold text-amber-300">151 – 186</span></div>
+                                </div>
+                                <div class="font-bold text-purple-400 uppercase text-[11px] pt-1">Highest Individual Stat IV (0–31)</div>
+                                <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 space-y-1">
+                                    <div class="flex justify-between"><span>"Relatively good"</span><span class="font-bold text-slate-400">0 – 15</span></div>
+                                    <div class="flex justify-between"><span>"Quite impressive"</span><span class="font-bold text-sky-300">16 – 25</span></div>
+                                    <div class="flex justify-between"><span>"Outstanding!"</span><span class="font-bold text-emerald-300">26 – 30</span></div>
+                                    <div class="flex justify-between"><span>"It's flawless! A thing of perfection!"</span><span class="font-bold text-amber-300">31 (Max)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (activePgTab === 'ev') {
+                html += `
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <div><span class="font-bold text-emerald-400">EV Caps:</span> 510 Total Max • 252 Optimal per Stat (4 EVs = +1 Stat at Lv.100).</div>
+                            <div><span class="font-bold text-amber-300">Vitamins:</span> +10 EVs each up to 100 EVs (9,800 Coins at Celadon 5F / Lilycove 3F, or 1 BP at Frontier).</div>
+                            <div><span class="font-bold text-purple-400">Multipliers:</span> Macho Brace (2×) &amp; Pokérus (2×) stack for 4× EVs! Wild Ditto copies target's EV yield.</div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                                        <th class="py-2.5 px-3">Stat</th>
+                                        <th class="py-2.5 px-3">Vitamin / EV Berry (Emerald)</th>
+                                        <th class="py-2.5 px-3 text-rose-400">FRLG Wild Spot</th>
+                                        <th class="py-2.5 px-3 text-emerald-400">RSE Wild Spot</th>
+                                        <th class="py-2.5 px-3">Optimal Trainers (VS. Seeker)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/70">
+                                    ${POSTGAME_DATA.evSpots.map(e => `
+                                        <tr class="hover:bg-slate-800/40">
+                                            <td class="py-2.5 px-3 font-extrabold text-white">${e.stat}</td>
+                                            <td class="py-2.5 px-3 text-amber-300">${e.vitamin}<br><span class="text-[11px] text-slate-400">${e.berry}</span></td>
+                                            <td class="py-2.5 px-3 text-slate-300">${e.frlgWild}</td>
+                                            <td class="py-2.5 px-3 text-slate-300">${e.rseWild}</td>
+                                            <td class="py-2.5 px-3 text-slate-300">${e.trainers}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (activePgTab === 'money') {
+                html += `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                            <h3 class="text-base font-extrabold text-amber-300">Money &amp; EXP Grinding</h3>
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
+                                <li><strong class="text-white">FRLG Money (Resort Gorgeous, Five Island):</strong> Use VS. Seeker on the 2 rich ladies (~20,000 Coins each with Amulet Coin) + Thief their Stardust/Nuggets.</li>
+                                <li><strong class="text-white">RSE Money (Gabby &amp; Ty):</strong> Cycle Route 111 → Route 118 → Route 120 with Amulet Coin (locks at Route 111 after 255 battles).</li>
+                                <li><strong class="text-white">EXP Training:</strong> Seven Island Sevault Canyon (FRLG VS. Seeker + Chansey house heal), Cerulean Cave, Elite Four, and Sky Pillar (RSE).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                            <h3 class="text-base font-extrabold text-purple-300">Shiny Odds &amp; Trainer Card Stars</h3>
+                            <p class="text-xs text-slate-300">Base Gen III Shiny rate is <strong class="text-white">1 / 8,192</strong> (5,000 seen = 45.7% • 10,000 = 70.5% • 20,000 = 91.3%). Dead internal batteries in RSE freeze RNG frames for soft resets.</p>
+                            <div class="text-xs space-y-1 pt-1 border-t border-slate-800 text-slate-300">
+                                <div><strong class="text-rose-400">FRLG 4 Stars:</strong> Hall of Fame, Kanto Dex (150), National Dex (380), 200 Pokémon Jump &amp; Dodrio Berry Picking.</div>
+                                <div><strong class="text-sky-400">RS 4 Stars:</strong> Hall of Fame, Hoenn Dex (200), 5 Lilycove Museum Paintings, 50 Battle Tower Streak.</div>
+                                <div><strong class="text-emerald-400">Emerald 4 Stars:</strong> Hall of Fame, Hoenn Dex (200), All Master Contest Paintings, All Battle Frontier Gold Symbols.</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            pgContentArea.innerHTML = html;
+        }
+
+        // =========================================================================
+        // 9. MODULE 3 LOGIC: DITTO PERFECT IV CHECKER
+        // =========================================================================
+        const dittoLevelSelect = document.getElementById('dittoLevelSelect');
+        const dittoHpInput = document.getElementById('dittoHpInput');
+        const dittoStatInput = document.getElementById('dittoStatInput');
+        const dittoEvalResult = document.getElementById('dittoEvalResult');
+        const dittoTableBody = document.getElementById('dittoTableBody');
+
+        // Populate level dropdown once
+        DITTO_IV_TABLE.forEach(row => {
+            const opt = document.createElement('option');
+            opt.value = row.lvl;
+            opt.textContent = `Level ${row.lvl} (Max HP: ${row.hp})`;
+            dittoLevelSelect.appendChild(opt);
+        });
+
+        function evaluateDittoInputs() {
+            const selLvl = dittoLevelSelect.value;
+            const hpVal = parseInt(dittoHpInput.value, 10);
+            const statVal = parseInt(dittoStatInput.value, 10);
+
+            if (selLvl === 'ALL') {
+                dittoEvalResult.textContent = "Select a Level to check exact IVs.";
+                return;
+            }
+            const row = DITTO_IV_TABLE.find(r => r.lvl === parseInt(selLvl, 10));
+            if (!row) return;
+
+            let notes = [];
+            if (!isNaN(hpVal)) {
+                notes.push(hpVal === row.hp ? `HP ${hpVal} = 31 IV!` : `HP ${hpVal} (< ${row.hp} max)`);
+            }
+            if (!isNaN(statVal)) {
+                if (statVal === row.benStat) notes.push(`Stat ${statVal} = +Nature (${row.benIv} IV)`);
+                else if (statVal === row.neuStat) notes.push(`Stat ${statVal} = Neutral (${row.neuIv} IV)`);
+                else if (statVal === row.hinStat) notes.push(`Stat ${statVal} = -Nature (${row.hinIv} IV)`);
+                else notes.push(`Stat ${statVal} (Target: ${row.hinStat}/${row.neuStat}/${row.benStat})`);
+            }
+            dittoEvalResult.textContent = notes.length ? notes.join(' • ') : `Lv.${row.lvl} Maxes: HP ${row.hp} | Stat ${row.neuStat} (Neu) / ${row.benStat} (+Nat)`;
+        }
+
+        function renderDittoTable() {
+            const selLvl = dittoLevelSelect.value;
+            const rows = selLvl === 'ALL' ? DITTO_IV_TABLE : DITTO_IV_TABLE.filter(r => r.lvl === parseInt(selLvl, 10));
+            evaluateDittoInputs();
+
+            dittoTableBody.innerHTML = rows.map(r => `
+                <tr class="hover:bg-slate-800/50 transition">
+                    <td class="py-2.5 px-3 font-extrabold text-white">Lv. ${r.lvl}</td>
+                    <td class="py-2.5 px-3 font-bold text-emerald-400">${r.hp}</td>
+                    <td class="py-2.5 px-3 text-slate-200"><span class="font-bold text-amber-300">${r.neuStat}</span> <span class="text-slate-400">(${r.neuIv} IV)</span></td>
+                    <td class="py-2.5 px-3 text-slate-200"><span class="font-bold text-rose-400">${r.benStat}</span> <span class="text-slate-400">(${r.benIv} IV)</span></td>
+                    <td class="py-2.5 px-3 text-slate-200"><span class="font-bold text-sky-400">${r.hinStat}</span> <span class="text-slate-400">(${r.hinIv} IV)</span></td>
+                </tr>
+            `).join('');
+        }
+
+        dittoLevelSelect.addEventListener('change', renderDittoTable);
+        dittoHpInput.addEventListener('input', evaluateDittoInputs);
+        dittoStatInput.addEventListener('input', evaluateDittoInputs);
+
+        // =========================================================================
+        // 10. MODULE 4 LOGIC: EMERALD BATTLE FRONTIER ROSTER
+        // =========================================================================
+        const bfSearchInput = document.getElementById('bfSearchInput');
+        const bfNatureFilter = document.getElementById('bfNatureFilter');
+        const bfTableBody = document.getElementById('bfTableBody');
+        const bfCountBadge = document.getElementById('bfCountBadge');
+        const bfPageInfo = document.getElementById('bfPageInfo');
+        const bfPrevPage = document.getElementById('bfPrevPage');
+        const bfNextPage = document.getElementById('bfNextPage');
+
+        // Populate BF Nature Filter
+        NATURES_META.forEach(n => {
+            const opt = document.createElement('option');
+            opt.value = n.name;
+            opt.textContent = `${n.name} (${n.neutral ? 'Neutral' : '+' + n.plus + ' / -' + n.minus})`;
+            bfNatureFilter.appendChild(opt);
+        });
+
+        function renderFrontierTable() {
+            const q = bfSearchQuery.toLowerCase().trim();
+            const filtered = BATTLE_FRONTIER_RAW.filter(row => {
+                const [entry, species, inst, nature, item, moves, ability] = row;
+                if (bfSelectedNature !== 'ALL' && nature !== bfSelectedNature) return false;
+                if (!q) return true;
+                return species.toLowerCase().includes(q) ||
+                       nature.toLowerCase().includes(q) ||
+                       item.toLowerCase().includes(q) ||
+                       moves.toLowerCase().includes(q) ||
+                       ability.toLowerCase().includes(q) ||
+                       String(entry) === q;
+            });
+
+            bfCountBadge.textContent = `${filtered.length} Sets`;
+            const totalPages = Math.max(1, Math.ceil(filtered.length / BF_PER_PAGE));
+            if (bfPage > totalPages) bfPage = totalPages;
+
+            const startIdx = (bfPage - 1) * BF_PER_PAGE;
+            const pageItems = filtered.slice(startIdx, startIdx + BF_PER_PAGE);
+
+            bfPageInfo.textContent = filtered.length === 0
+                ? 'No matching Frontier sets'
+                : `Showing ${startIdx + 1}–${Math.min(startIdx + BF_PER_PAGE, filtered.length)} of ${filtered.length} sets`;
+            bfPrevPage.disabled = bfPage <= 1;
+            bfNextPage.disabled = bfPage >= totalPages;
+
+            bfTableBody.innerHTML = pageItems.map(row => {
+                const [entry, species, inst, nature, item, moves, ability, evs, lv100Stats, lv100Spe, lv50Stats, lv50Spe] = row;
+                return `
+                    <tr class="hover:bg-slate-800/50 transition">
+                        <td class="py-2.5 px-3 font-mono text-slate-400">#${entry}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-white whitespace-nowrap">${species} <span class="text-xs font-normal text-slate-400">(Set ${inst})</span></td>
+                        <td class="py-2.5 px-3 font-bold text-amber-300">${nature}</td>
+                        <td class="py-2.5 px-3 font-semibold text-sky-300 whitespace-nowrap">${item}</td>
+                        <td class="py-2.5 px-3 text-slate-200">${moves}</td>
+                        <td class="py-2.5 px-3 text-slate-400">${ability}</td>
+                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-300">${evs}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="font-bold text-emerald-400">Spe ${lv50Spe}</span>
+                            <div class="text-[10px] font-mono text-slate-400">${lv50Stats}</div>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="font-bold text-rose-400">Spe ${lv100Spe}</span>
+                            <div class="text-[10px] font-mono text-slate-400">${lv100Stats}</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        bfSearchInput.addEventListener('input', (e) => {
+            bfSearchQuery = e.target.value;
+            bfPage = 1;
+            renderFrontierTable();
+        });
+
+        bfNatureFilter.addEventListener('change', (e) => {
+            bfSelectedNature = e.target.value;
+            bfPage = 1;
+            renderFrontierTable();
+        });
+
+        bfPrevPage.addEventListener('click', () => {
+            if (bfPage > 1) { bfPage--; renderFrontierTable(); }
+        });
+
+        bfNextPage.addEventListener('click', () => {
+            bfPage++;
+            renderFrontierTable();
+        });
+
+        // Initial Render
+        updateNaturesUI();
+    </script>
+</body>
+</html>
