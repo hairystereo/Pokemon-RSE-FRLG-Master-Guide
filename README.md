@@ -12,6 +12,6 @@ A single-page reference web app for FireRed / LeafGreen and Ruby / Sapphire / Em
 
 **Battle Frontier Roster**: Searchable and filterable Emerald opponent sets with items, movesets, abilities, EVs, and Level 50 / Level 100 stats.
 
-**Usage**
+### **Usage**
 
 Open `index.html` in any web browser, or host it directly with GitHub Pages.
