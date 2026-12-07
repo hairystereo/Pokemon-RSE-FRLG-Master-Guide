@@ -66,11 +66,9 @@
                     <div>
                         <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
                             <span>Gen III Master Compendium</span>
-                            <span id="gameBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow">
-                                FRLG / RSE
-                            </span>
+                            <span id="gameBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow">FRLG</span>
                         </h1>
-                        <p class="text-xs text-slate-400 mt-0.5">Natures • Post-Game Guide • Ditto IVs • Battle Frontier</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Natures • Story Teams • Post-Game Guide • Battle Frontier Strategy</p>
                     </div>
                 </div>
 
@@ -79,14 +77,14 @@
                     <button data-module="natures" class="master-tab active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition shrink-0">
                         1. Best Natures
                     </button>
-                    <button data-module="postgame" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
-                        2. Post-Game &amp; Training
+                    <button data-module="storyteams" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
+                        2. Story Teams
                     </button>
-                    <button data-module="ditto" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
-                        3. Ditto IV Checker
+                    <button data-module="postgame" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
+                        3. Post-Game &amp; Training
                     </button>
                     <button data-module="frontier" class="master-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition shrink-0">
-                        4. Battle Frontier Roster
+                        4. Battle Frontier Strategy
                     </button>
                 </nav>
             </div>
@@ -180,7 +178,35 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- MODULE 2: GEN 3 POST-GAME & TRAINING GUIDE                -->
+        <!-- MODULE 2: GEN 3 STORY TEAMS & GYM WALKTHROUGHS            -->
+        <!-- ========================================================= -->
+        <div id="module-storyteams" class="hidden space-y-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">Playthrough Teams &amp; Gym Leader Walkthroughs</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Complete 6-Pokémon story rosters with Best Natures, typed movesets, and Gym Leader strategies.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800 self-start shrink-0">
+                        <button id="storyTabFRLG" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow">
+                            FireRed / LeafGreen (7)
+                        </button>
+                        <button id="storyTabRSE" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+                            Ruby / Sapphire / Emerald (6)
+                        </button>
+                    </div>
+                    <div class="relative sm:w-60">
+                        <input type="text" id="storySearchInput" placeholder="Filter teams, Pokémon, gyms..." 
+                            class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+            </div>
+
+            <div id="storyTeamsContentArea" class="space-y-6"></div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 3: GEN 3 POST-GAME & TRAINING GUIDE                -->
         <!-- ========================================================= -->
         <div id="module-postgame" class="hidden space-y-6">
             <!-- Sub-navigation for Post-Game Sections -->
@@ -204,113 +230,536 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- MODULE 3: DITTO PERFECT IV CHECKER (GEN III)              -->
+        <!-- MODULE 4: EMERALD BATTLE FRONTIER TEAMS & STRATEGY        -->
         <!-- ========================================================= -->
-        <div id="module-ditto" class="hidden space-y-6">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
-                            <span>Ditto Perfect IV Reference &amp; Instant Checker</span>
-                            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">0 EVs Assumed</span>
+        <div id="module-frontier" class="hidden space-y-6">
+            <!-- Header & Team Switcher -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/50 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                            <span>Pokémon Emerald • Battle Frontier Guide</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                            Battle Frontier Teams &amp; Strategy Guide
                         </h2>
-                        <p class="text-xs text-slate-400 mt-1">All Ditto base stats are 48. HP is unaffected by Nature. Verify with the IV Judge north of the Emerald Battle Frontier Pokémon Center.</p>
+                        <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                            Explore both Battle Frontier setups—from the methodical <strong class="text-white">Battle Tower Disruption &amp; Stall Trio</strong> to the fast, offensive <strong class="text-white">Final Meta Team</strong> built for the Battle Dome and Frontier runs.
+                        </p>
                     </div>
-                    <div class="text-xs bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1 shrink-0">
-                        <div><span class="font-bold text-emerald-400">Emerald:</span> Desert Underpass (East of Fallarbor Town)</div>
-                        <div><span class="font-bold text-rose-400">FRLG:</span> Routes 13–15, Cerulean Cave (1F/2F/B1F), Pokémon Mansion B1F</div>
-                    </div>
-                </div>
 
-                <!-- Interactive Ditto Stat Evaluator -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ditto Level</label>
-                        <select id="dittoLevelSelect" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
-                            <option value="ALL">Show All Levels (23–67)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Observed HP Stat</label>
-                        <input type="number" id="dittoHpInput" placeholder="e.g. 96" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Observed Other Stat</label>
-                        <input type="number" id="dittoStatInput" placeholder="e.g. 58" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div class="flex flex-col justify-center bg-slate-900 border border-slate-800 rounded-lg p-2.5">
-                        <span class="text-[10px] font-bold uppercase text-slate-400">Quick Evaluation</span>
-                        <div id="dittoEvalResult" class="text-xs font-bold text-purple-300 mt-0.5">Select level or enter stats...</div>
-                    </div>
-                </div>
-
-                <!-- Full Ditto IV Reference Table -->
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-slate-950 text-slate-300 border-b border-slate-800">
-                                <th class="py-2.5 px-3 font-bold">Level</th>
-                                <th class="py-2.5 px-3 font-bold text-emerald-400">Max HP (31 IV)</th>
-                                <th class="py-2.5 px-3 font-bold text-amber-300">Neutral Nature Stat (IVs)</th>
-                                <th class="py-2.5 px-3 font-bold text-rose-400">+10% Beneficial Stat (IVs)</th>
-                                <th class="py-2.5 px-3 font-bold text-sky-400">-10% Hindering Stat (IVs)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="dittoTableBody" class="divide-y divide-slate-800/70"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- MODULE 4: EMERALD BATTLE FRONTIER TRAINER ROSTER          -->
-        <!-- ========================================================= -->
-        <div id="module-frontier" class="hidden space-y-5">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
-                            <span>Emerald Battle Frontier Opponent Sets</span>
-                            <span id="bfCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0 Sets</span>
-                        </h2>
-                        <p class="text-xs text-slate-400">Search enemy sets by Pokémon, Held Item, Move, Nature, or Ability (Compiled from Frontier Compendium).</p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="bfSearchInput" placeholder="Search Species, Move, Item, Nature..." 
-                            class="sm:w-72 px-3.5 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <select id="bfNatureFilter" class="px-3 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <option value="ALL">All Natures</option>
-                        </select>
+                    <!-- Team Selector Tabs -->
+                    <div class="inline-flex p-1.5 rounded-xl bg-slate-950 border border-slate-800 self-start lg:self-auto shrink-0">
+                        <button id="bfTeamTabTower" class="px-3.5 py-2 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow">
+                            1. Battle Tower Team
+                        </button>
+                        <button id="bfTeamTabMeta" class="px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+                            2. Final Meta Team
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Battle Frontier Table -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-slate-950 text-slate-300 border-b border-slate-800 uppercase text-[11px] tracking-wider">
-                                <th class="py-3 px-3 font-bold">#</th>
-                                <th class="py-3 px-3 font-bold">Species (Set)</th>
-                                <th class="py-3 px-3 font-bold">Nature</th>
-                                <th class="py-3 px-3 font-bold">Held Item</th>
-                                <th class="py-3 px-3 font-bold">Moveset</th>
-                                <th class="py-3 px-3 font-bold">Ability</th>
-                                <th class="py-3 px-3 font-bold">EVs (HP/Atk/Def/SpA/SpD/Spe)</th>
-                                <th class="py-3 px-3 font-bold">Lv.50 Speed / Stats</th>
-                                <th class="py-3 px-3 font-bold">Lv.100 Speed / Stats</th>
-                            </tr>
-                        </thead>
-                        <tbody id="bfTableBody" class="divide-y divide-slate-800/70"></tbody>
-                    </table>
-                </div>
-                <div id="bfPagination" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                    <span id="bfPageInfo">Showing 1-50</span>
-                    <div class="flex gap-2">
-                        <button id="bfPrevPage" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40">Previous</button>
-                        <button id="bfNextPage" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40">Next</button>
+            <!-- ===================================================== -->
+            <!-- SUB-VIEW 1: BATTLE TOWER TEAM (STEELIX / TTAR / DUSCLOPS) -->
+            <!-- ===================================================== -->
+            <div id="bfSubTower" class="space-y-6">
+                <!-- Core Movesets & Roles -->
+                <section class="space-y-3">
+                    <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-emerald-500 inline-block"></span>
+                        <span>Current Battle Tower Team &amp; Movesets</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Lead: Steelix -->
+                        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover space-y-4">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 pb-3 border-b border-slate-800">
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/208.png" alt="Steelix" class="w-12 h-12 object-contain sprite-img" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/208.png'">
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <h4 class="text-lg font-extrabold text-white">Steelix</h4>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Lead</span>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" title="Smogon ADV Recommended Natures">Impish / Careful</span>
+                                        </div>
+                                        <p class="text-xs font-semibold text-slate-300">Disruption &amp; Phazing Lead</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Item: <span class="text-amber-300 font-semibold">Bright Powder</span> • Ability: <span class="text-slate-200 font-semibold">Sturdy</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Moveset</div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Torment</span>
+                                            <span class="text-[10px] text-purple-400 font-bold">DARK</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Protect</span>
+                                            <span class="text-[10px] text-slate-400 font-bold">NORM</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Roar</span>
+                                            <span class="text-[10px] text-slate-400 font-bold">NORM</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Mud-Slap</span>
+                                            <span class="text-[10px] text-amber-400 font-bold">GRND</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Disrupts opponents, forces switches or scouts sets with <strong class="text-white">Roar</strong>, pairs <strong class="text-white">Torment</strong> with <strong class="text-white">Protect</strong> to read and waste enemy moves, lowers accuracy with <strong class="text-white">Mud-Slap</strong> and <strong class="text-white">Bright Powder</strong>, and relies on <strong class="text-white">Sturdy</strong> to avoid one-hit KOs.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 text-[11px] text-slate-400">
+                                <span class="font-bold text-slate-200 block mb-0.5">Alt Builds &amp; Moves:</span>
+                                Choice Band offensive/sweeper set (<span class="text-slate-200">Earthquake, Rock Slide, Explosion</span>) or tanky items like <span class="text-slate-200">Chesto Berry</span> / <span class="text-slate-200">Rest</span>; other moves noted: <span class="text-slate-200">Double-Edge, Double Team, Attract, Toxic</span>.
+                            </div>
+                        </div>
+
+                        <!-- Sweeper / Damage Carry: Tyranitar -->
+                        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover space-y-4">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 pb-3 border-b border-slate-800">
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/248.png" alt="Tyranitar" class="w-12 h-12 object-contain sprite-img" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/248.png'">
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <h4 class="text-lg font-extrabold text-white">Tyranitar</h4>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Sweeper</span>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" title="Smogon ADV Recommended Natures">Adamant / Jolly</span>
+                                        </div>
+                                        <p class="text-xs font-semibold text-amber-400">Damage Carry</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Item: <span class="text-emerald-300 font-semibold">Lum Berry</span> • Ability: <span class="text-slate-200 font-semibold">Sand Stream</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Moveset</div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Dragon Dance</span>
+                                            <span class="text-[10px] text-indigo-400 font-bold">DRGN</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Earthquake</span>
+                                            <span class="text-[10px] text-amber-400 font-bold">GRND</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Rock Slide</span>
+                                            <span class="text-[10px] text-stone-400 font-bold">ROCK</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Ice Beam</span>
+                                            <span class="text-[10px] text-cyan-400 font-bold">ICE</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Sets up with <strong class="text-white">Dragon Dance</strong> to boost Attack and Speed, sweeps with <strong class="text-white">Earthquake</strong> and <strong class="text-white">Rock Slide</strong>, uses <strong class="text-white">Ice Beam</strong> for coverage (noting <span class="text-emerald-300 font-semibold">Hidden Power Grass</span> can be optimal for Water/Ground types), and cures status conditions like Thunder Wave or Hypnosis with a <strong class="text-white">Lum Berry</strong>.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 text-[11px] text-slate-400">
+                                <span class="font-bold text-amber-300 block mb-0.5">Alt Builds &amp; Moves:</span>
+                                Special attacker (e.g., Modest with <span class="text-slate-200">Ice Beam, Thunderbolt, Flamethrower, Crunch</span>), beefy DD tank, or fast physical sweeper. Other moves/items: <span class="text-slate-200">Hyper Beam, Counter, Brick Break, Aerial Ace, Thunder Wave, Substitute, Curse</span>; <span class="text-slate-200">Choice Band</span> or <span class="text-slate-200">Quick Claw</span>.
+                            </div>
+                        </div>
+
+                        <!-- Staller / Tank: Dusclops -->
+                        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover space-y-4">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 pb-3 border-b border-slate-800">
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/356.png" alt="Dusclops" class="w-12 h-12 object-contain sprite-img" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/356.png'">
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <h4 class="text-lg font-extrabold text-white">Dusclops</h4>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Tank</span>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" title="Smogon ADV Recommended Natures">Impish / Careful</span>
+                                        </div>
+                                        <p class="text-xs font-semibold text-purple-400">Staller / Tank</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Item: <span class="text-emerald-300 font-semibold">Leftovers</span> • Ability: <span class="text-slate-200 font-semibold">Pressure</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Moveset</div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Toxic</span>
+                                            <span class="text-[10px] text-fuchsia-400 font-bold">POIS</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Seismic Toss</span>
+                                            <span class="text-[10px] text-orange-400 font-bold">FGHT</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Rest</span>
+                                            <span class="text-[10px] text-pink-400 font-bold">PSYC</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Protect</span>
+                                            <span class="text-[10px] text-slate-400 font-bold">NORM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Handles threats Tyranitar cannot easily defeat, drains opponent PP via <strong class="text-white">Pressure</strong> and <strong class="text-white">Protect</strong>, inflicts steady damage with <strong class="text-white">Toxic</strong> and <strong class="text-white">Seismic Toss</strong>, and sustains itself with <strong class="text-white">Leftovers</strong> and <strong class="text-white">Rest</strong>.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3 text-[11px] text-slate-400">
+                                <span class="font-bold text-purple-300 block mb-0.5">Alt Builds &amp; Moves:</span>
+                                Can run a <span class="text-slate-200">Chesto Berry</span> or elemental punches (<span class="text-slate-200">Fire Punch, Thunder Punch, Ice Punch</span>), though lower offensive stats make a staller build more reliable.
+                            </div>
+                        </div>
                     </div>
+                </section>
+
+                <!-- Overall Team Strategy -->
+                <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <span class="w-2 h-6 rounded-full bg-sky-500 inline-block"></span>
+                        <span>Overall Team Strategy</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+                                <h4 class="text-sm font-extrabold text-white">Open with Steelix</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Scout or block big hits with <strong class="text-white">Protect</strong>, use <strong class="text-white">Roar</strong> to phaze setup threats or gather team info, or apply <strong class="text-white">Torment</strong> and <strong class="text-white">Mud-Slap</strong> to control pace and reduce accuracy.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center text-xs font-extrabold shrink-0">2</span>
+                                <h4 class="text-sm font-extrabold text-white">Pivot for Type Immunities &amp; PP Stalling</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Switch into <strong class="text-white">Dusclops</strong> against Fighting- or Normal-type moves (and Water/Fire threats to Steelix) to waste PP with <strong class="text-white">Pressure</strong>, while using Steelix and Tyranitar around their respective immunities and resistances.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center justify-center text-xs font-extrabold shrink-0">3</span>
+                                <h4 class="text-sm font-extrabold text-white">Time Tyranitar Carefully</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Bring <strong class="text-white">Tyranitar</strong> in when setup is safe and dangerous threats or Counter users are handled, accepting slow, methodical matches rather than rushing.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Team Weaknesses & Threat Watchlist -->
+                <section class="bg-slate-900/90 border border-rose-900/40 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <span class="w-2 h-6 rounded-full bg-rose-500 inline-block"></span>
+                        <span>Team Weaknesses &amp; Threat Watchlist</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-slate-950/80 border border-rose-500/25 rounded-xl p-4 space-y-2">
+                            <h4 class="text-sm font-extrabold text-rose-300">Core Weaknesses</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Heavy vulnerability to <strong class="text-white">Water-type attacks</strong> (affecting two team members), <strong class="text-white">Sand Stream</strong> chip damage hurting Dusclops (partially offset by Leftovers), high reliance on <strong class="text-white">Tyranitar</strong> for offensive damage, difficulty breaking bulky Steel/Water-Ground/setup Pokémon, and vulnerability to <strong class="text-rose-300">Counter</strong> and <strong class="text-rose-300">critical hits</strong> during long stalls.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/80 border border-amber-500/25 rounded-xl p-4 space-y-2.5">
+                            <h4 class="text-sm font-extrabold text-amber-300">Threat Watchlist</h4>
+                            <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Swampert</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Whiscash</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Quagsire</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Milotic</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Kingdra</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Skarmory</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Scizor</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Forretress</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Flygon</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Hitmontop</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Sandslash</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Snorlax</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Aggron</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Gengar</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Haunter</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- SUB-VIEW 2: FINAL META TEAM (GENGAR / MILOTIC / METAGROSS) -->
+            <!-- ===================================================== -->
+            <div id="bfSubMeta" class="hidden space-y-6">
+                <!-- Teams & Strategies Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Earlier Teams</span>
+                        <h4 class="text-sm font-extrabold text-white pt-1">Earlier “Favorites” Teams</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Built around personal favorites—such as <strong class="text-white">Aggron, Dusclops, Salamence, Steelix, and Tyranitar</strong>—mostly for fun in the Battle Tower and Battle Dome without letting online meta guides dictate picks.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Early Concepts</span>
+                        <h4 class="text-sm font-extrabold text-white pt-1">Original Concept &amp; Scrapped/Old Builds</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Based on older research, initially looked at <strong class="text-white">Slaking, Gengar, and Milotic</strong>, and had earlier versions of Gengar, Milotic, and a <span class="text-amber-300 font-semibold">Shiny Metagross</span> with poor IVs or older spreads that were replaced for this push.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-4 space-y-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Final Team</span>
+                        <h4 class="text-sm font-extrabold text-white pt-1">Final Meta Team (Gengar, Milotic, Metagross)</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Designed to be <strong class="text-white">fast, offensive, and well-rounded</strong> without heavy stalling—especially suited to picking two of three in the Battle Dome and hitting hard while covering weaknesses.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Final Meta Roster Cards -->
+                <section class="space-y-3">
+                    <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-emerald-500 inline-block"></span>
+                        <span>Final Meta Team: Movesets, IVs/EVs &amp; Strategy</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- 1. Gengar -->
+                        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover space-y-4">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 pb-3 border-b border-slate-800">
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/94.png" alt="Gengar" class="w-12 h-12 object-contain sprite-img" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png'">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <h4 class="text-lg font-extrabold text-white">Gengar</h4>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Timid</span>
+                                        </div>
+                                        <p class="text-xs font-semibold text-purple-400">Special Sweeper</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Item: <span class="text-emerald-300 font-semibold">Lum Berry</span> <span class="text-slate-500">(Scope Lens / Focus Band also considered)</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Moveset</div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Thunderbolt</span>
+                                            <span class="text-[10px] text-amber-400 font-bold">ELEC</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Fire Punch</span>
+                                            <span class="text-[10px] text-rose-400 font-bold">FIRE</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Destiny Bond</span>
+                                            <span class="text-[10px] text-purple-400 font-bold">GHST</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Giga Drain</span>
+                                            <span class="text-[10px] text-emerald-400 font-bold">GRSS</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-1.5">Alt Option: <span class="text-cyan-300 font-semibold">Ice Punch</span> in place of Giga Drain.</div>
+                                </div>
+
+                                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1 text-[11px]">
+                                    <div><span class="font-bold text-purple-300">IVs:</span> <span class="text-slate-300">Timid • 31 IVs in HP, Special Attack, and Speed</span></div>
+                                    <div><span class="font-bold text-emerald-300">EVs:</span> <span class="text-slate-300">Special Attack and Speed</span></div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">
+                                <strong class="text-white">Levitate</strong> plus Ghost/Poison typing gives immunities to <span class="text-purple-300 font-semibold">Ground, Normal, and Fighting</span> moves, letting it switch into Earthquake, Explosion, and Counter, sweep, or trade via <strong class="text-white">Destiny Bond</strong>.
+                            </p>
+                        </div>
+
+                        <!-- 2. Milotic -->
+                        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover space-y-4">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 pb-3 border-b border-slate-800">
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/350.png" alt="Milotic" class="w-12 h-12 object-contain sprite-img" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png'">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <h4 class="text-lg font-extrabold text-white">Milotic</h4>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Bold</span>
+                                        </div>
+                                        <p class="text-xs font-semibold text-sky-400">Bulky Pivot / Status &amp; Coverage</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Item: <span class="text-emerald-300 font-semibold">Leftovers</span> <span class="text-slate-500">(Shell Bell mentioned)</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Moveset</div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Surf</span>
+                                            <span class="text-[10px] text-sky-400 font-bold">WATR</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Ice Beam</span>
+                                            <span class="text-[10px] text-cyan-400 font-bold">ICE</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Toxic</span>
+                                            <span class="text-[10px] text-fuchsia-400 font-bold">POIS</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Recover</span>
+                                            <span class="text-[10px] text-slate-400 font-bold">NORM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1 text-[11px]">
+                                    <div><span class="font-bold text-sky-300">IVs:</span> <span class="text-slate-300">Bold • 31 IVs in Defense &amp; Special Defense, ~27 IV in HP</span></div>
+                                    <div><span class="font-bold text-emerald-300">EVs:</span> <span class="text-slate-300">252 HP, 252 Defense, and a few points in Special Defense</span></div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">
+                                Uses natural bulk, <strong class="text-white">Leftovers</strong>, and <strong class="text-white">Recover</strong> to stay alive, handle Water/Dragon/Ground threats with <strong class="text-white">Surf</strong> and <strong class="text-white">Ice Beam</strong>, and wear down tough targets with <strong class="text-white">Toxic</strong>.
+                            </p>
+                        </div>
+
+                        <!-- 3. Metagross -->
+                        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between card-hover space-y-4">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 pb-3 border-b border-slate-800">
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/376.png" alt="Metagross" class="w-12 h-12 object-contain sprite-img" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/376.png'">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <h4 class="text-lg font-extrabold text-white">Metagross</h4>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Adamant</span>
+                                        </div>
+                                        <p class="text-xs font-semibold text-rose-400">Physical Heavy Hitter</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Item: <span class="text-amber-300 font-semibold">Choice Band</span> <span class="text-slate-500">(Quick Claw considered)</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Moveset</div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Meteor Mash</span>
+                                            <span class="text-[10px] text-slate-300 font-bold">STEL</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Earthquake</span>
+                                            <span class="text-[10px] text-amber-400 font-bold">GRND</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 flex items-center justify-between">
+                                            <span>Rock Slide</span>
+                                            <span class="text-[10px] text-stone-400 font-bold">ROCK</span>
+                                        </div>
+                                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-slate-300 flex items-center justify-between">
+                                            <span>Coverage Slot</span>
+                                            <span class="text-[10px] text-cyan-400 font-bold">FLEX</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-1.5">Also discussed: <span class="text-slate-200">Shadow Ball, Brick Break, Aerial Ace, and Hidden Power</span>.</div>
+                                </div>
+
+                                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1 text-[11px]">
+                                    <div><span class="font-bold text-rose-300">IVs:</span> <span class="text-slate-300">Adamant • 31 Atk, 31 Spe, 27 HP, 17 SpD, 0 Def (HP Ice)</span></div>
+                                    <div><span class="font-bold text-emerald-300">EVs:</span> <span class="text-slate-300">Max Attack with a split across HP and Speed</span></div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">
+                                <strong class="text-white">Clear Body</strong> blocks stat drops like Intimidate and Sand Attack, while Choice Band <strong class="text-white">Meteor Mash</strong> delivers massive burst damage into bulky normals.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Weaknesses & Imperfections + Threat Watchlist -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Weaknesses & Imperfections -->
+                    <section class="bg-slate-900/90 border border-amber-900/40 rounded-2xl p-5 space-y-3">
+                        <h3 class="text-base font-extrabold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+                            <span class="w-2 h-6 rounded-full bg-amber-500 inline-block"></span>
+                            <span>Weaknesses &amp; Imperfections</span>
+                        </h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-amber-300">Imperfect IVs</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    Metagross has a <span class="text-white font-semibold">0 IV in Defense</span> and <span class="text-cyan-300 font-semibold">Hidden Power Ice</span> rather than Hidden Power Grass.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-amber-300">Accuracy &amp; Choice Lock</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    <strong class="text-white">Meteor Mash</strong> has lower accuracy (and must hit in crucial turns), while <strong class="text-white">Choice Band</strong> locks Metagross into a single move.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-amber-300">Type &amp; Matchup Gaps</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    Metagross is weak to Fire and Ground (especially with 0 Defense IVs), Gengar struggles against Psychic users (<strong class="text-white">Latios</strong> and rival <strong class="text-white">Metagross</strong> in the Gold Medal match), and Milotic is less ideal against Metagross.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Threat Watchlist -->
+                    <section class="bg-slate-900/90 border border-rose-900/40 rounded-2xl p-5 space-y-3">
+                        <h3 class="text-base font-extrabold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+                            <span class="w-2 h-6 rounded-full bg-rose-500 inline-block"></span>
+                            <span>Threat Watchlist</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-slate-950/80 border border-rose-500/25 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-rose-300">Bulky Normal-Types</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    <span class="text-white font-semibold">Snorlax</span> and <span class="text-white font-semibold">Blissey</span>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-rose-500/25 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-rose-300">Water &amp; Ground/Water Foes</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    <span class="text-white font-semibold">Swampert, Quagsire</span> (“groundwater” threats), <span class="text-white font-semibold">Milotic, Suicune, and Lapras</span>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-rose-500/25 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-rose-300">Steel / Bug-Steel Foes</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    <span class="text-white font-semibold">Skarmory, Forretress, and Scizor</span>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-rose-500/25 rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold text-rose-300">Gold Medal &amp; High-Tier Threats</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    <span class="text-white font-semibold">Latios</span> (Calm Mind, Psychic, Thunderbolt), rival <span class="text-white font-semibold">Metagross</span> (Quick Claw, Psychic), <span class="text-white font-semibold">Swampert</span> (Mirror Coat), and legendaries/heavy hitters such as <span class="text-white font-semibold">Latias, Entei, Raikou, and the Regis</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </div>
         </div>
@@ -321,7 +770,7 @@
     <footer class="border-t border-slate-800/80 bg-slate-900/60 py-5 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <p>Pokémon Generation III Master Compendium • FireRed / LeafGreen / Ruby / Sapphire / Emerald</p>
-            <p>Includes Damage Race Natures, Post-Game Guide (Nostalgic Nighthawk), Ditto IV Tables &amp; Battle Frontier Sets</p>
+            <p>Includes Damage Race Natures, Story Playthrough Teams, Post-Game Training &amp; Emerald Battle Frontier Strategies</p>
         </div>
     </footer>
 
@@ -487,7 +936,7 @@
         };
 
         // =========================================================================
-        // 2. POST-GAME GUIDE DATA (FROM POKEMON GEN 3 GUIDE V1 PDF)
+        // 2. POST-GAME GUIDE DATA
         // =========================================================================
         const POSTGAME_DATA = {
             tms: [
@@ -563,161 +1012,337 @@
         };
 
         // =========================================================================
-        // 3. DITTO PERFECT IV TABLE DATA (FROM DITTO IVS PDF)
+        // 2B. MOVE TYPES, NATURE LOOKUP & STORY TEAMS DATA (FRLG & RSE)
         // =========================================================================
-        const DITTO_IV_TABLE = [
-            { lvl: 23, hp: 62, neuStat: 34, neuIv: "31", benStat: 37, benIv: "31", hinStat: 30, hinIv: "31" },
-            { lvl: 25, hp: 66, neuStat: 36, neuIv: "28-31", benStat: 39, benIv: "28-31", hinStat: 32, hinIv: "28-31" },
-            { lvl: 30, hp: 78, neuStat: 43, neuIv: "31", benStat: 47, benIv: "31", hinStat: 38, hinIv: "31" },
-            { lvl: 38, hp: 96, neuStat: 53, neuIv: "31", benStat: 58, benIv: "31", hinStat: 47, hinIv: "31" },
-            { lvl: 39, hp: 98, neuStat: 54, neuIv: "30-31", benStat: 59, benIv: "30-31", hinStat: 48, hinIv: "30-31" },
-            { lvl: 40, hp: 100, neuStat: 55, neuIv: "29-31", benStat: 60, benIv: "29-31", hinStat: 49, hinIv: "29-31" },
-            { lvl: 41, hp: 103, neuStat: 57, neuIv: "31", benStat: 62, benIv: "31", hinStat: 51, hinIv: "31" },
-            { lvl: 42, hp: 105, neuStat: 58, neuIv: "31", benStat: 63, benIv: "31", hinStat: 52, hinIv: "31" },
-            { lvl: 43, hp: 107, neuStat: 59, neuIv: "30-31", benStat: 64, benIv: "30-31", hinStat: 53, hinIv: "30-31" },
-            { lvl: 44, hp: 109, neuStat: 60, neuIv: "30-31", benStat: 66, benIv: "29-31", hinStat: 54, hinIv: "29-31" },
-            { lvl: 45, hp: 112, neuStat: 62, neuIv: "31", benStat: 68, benIv: "31", hinStat: 55, hinIv: "31" },
-            { lvl: 52, hp: 128, neuStat: 71, neuIv: "31", benStat: 78, benIv: "31", hinStat: 63, hinIv: "29-31" },
-            { lvl: 53, hp: 130, neuStat: 72, neuIv: "31", benStat: 79, benIv: "31", hinStat: 64, hinIv: "31" },
-            { lvl: 54, hp: 132, neuStat: 73, neuIv: "30-31", benStat: 80, benIv: "30-31", hinStat: 65, hinIv: "30-31" },
-            { lvl: 55, hp: 134, neuStat: 74, neuIv: "30-31", benStat: 81, benIv: "30-31", hinStat: 66, hinIv: "30-31" },
-            { lvl: 56, hp: 137, neuStat: 76, neuIv: "31", benStat: 83, benIv: "31", hinStat: 68, hinIv: "31" },
-            { lvl: 57, hp: 139, neuStat: 77, neuIv: "31", benStat: 84, benIv: "31", hinStat: 69, hinIv: "31" },
-            { lvl: 58, hp: 141, neuStat: 78, neuIv: "30-31", benStat: 85, benIv: "30-31", hinStat: 70, hinIv: "30-31" },
-            { lvl: 59, hp: 143, neuStat: 79, neuIv: "30-31", benStat: 86, benIv: "30-31", hinStat: 71, hinIv: "30-31" },
-            { lvl: 60, hp: 146, neuStat: 81, neuIv: "31", benStat: 89, benIv: "31", hinStat: 72, hinIv: "29-31" },
-            { lvl: 61, hp: 148, neuStat: 82, neuIv: "31", benStat: 90, benIv: "31", hinStat: 73, hinIv: "31" },
-            { lvl: 62, hp: 150, neuStat: 83, neuIv: "30-31", benStat: 91, benIv: "30-31", hinStat: 74, hinIv: "30-31" },
-            { lvl: 63, hp: 153, neuStat: 85, neuIv: "31", benStat: 93, benIv: "31", hinStat: 76, hinIv: "31" },
-            { lvl: 64, hp: 155, neuStat: 86, neuIv: "31", benStat: 94, benIv: "31", hinStat: 77, hinIv: "31" },
-            { lvl: 65, hp: 157, neuStat: 87, neuIv: "31", benStat: 95, benIv: "31", hinStat: 78, hinIv: "31" },
-            { lvl: 66, hp: 159, neuStat: 88, neuIv: "30-31", benStat: 96, benIv: "30-31", hinStat: 79, hinIv: "30-31" },
-            { lvl: 67, hp: 162, neuStat: 90, neuIv: "31", benStat: 99, benIv: "31", hinStat: 81, hinIv: "31" }
-        ];
+        const MOVE_TYPES = {
+            "Flamethrower": "FIRE", "Overheat": "FIRE", "Blaze Kick": "FIRE",
+            "Surf": "WATR", "Hydro Pump": "WATR", "Water Pulse": "WATR", "Rain Dance": "WATR",
+            "Leaf Blade": "GRSS", "Giga Drain": "GRSS", "Razor Leaf": "GRSS", "Leech Seed": "GRSS", "Sleep Powder": "GRSS", "Stun Spore": "GRSS", "Bullet Seed": "GRSS", "Needle Arm": "GRSS",
+            "Thunderbolt": "ELEC", "Thunder": "ELEC", "Shock Wave": "ELEC", "Thunder Wave": "ELEC", "Spark": "ELEC",
+            "Ice Beam": "ICE", "Ice Punch": "ICE",
+            "Brick Break": "FGHT", "Cross Chop": "FGHT", "Seismic Toss": "FGHT", "Low Kick": "FGHT", "Double Kick": "FGHT", "Submission": "FGHT", "Bulk Up": "FGHT", "Revenge": "FGHT", "Vital Throw": "FGHT",
+            "Acid / Toxic": "POIS", "Toxic": "POIS", "Acid Armor": "POIS",
+            "Earthquake": "GRND", "Dig": "GRND", "Bonemerang": "GRND",
+            "Fly": "FLY", "Wing Attack": "FLY", "Aerial Ace": "FLY", "Drill Peck": "FLY",
+            "Psychic": "PSYC", "Calm Mind": "PSYC", "Hypnosis": "PSYC", "Dream Eater": "PSYC", "Rest": "PSYC", "Agility": "PSYC", "Light Screen": "PSYC", "Amnesia": "PSYC",
+            "Pin Missile": "BUG", "Twineedle": "BUG", "Megahorn": "BUG",
+            "Rock Tomb": "ROCK", "Rock Blast": "ROCK", "Rock Slide": "ROCK", "Rollout": "ROCK", "Ancient Power": "ROCK",
+            "Shadow Ball": "GHST", "Night Shade": "GHST", "Confuse Ray": "GHST",
+            "Dragon Claw": "DRGN", "Dragon Dance": "DRGN", "Dragon Breath": "DRGN",
+            "Bite": "DARK", "Faint Attack": "DARK", "Knock Off": "DARK", "Crunch": "DARK",
+            "Metal Claw": "STEL", "Steel Wing": "STEL", "Iron Tail": "STEL",
+            "Thrash": "NORM", "Quick Attack": "NORM", "Body Slam / Double-Edge": "NORM", "Body Slam": "NORM", "Slash": "NORM", "Strength": "NORM", "Recover": "NORM", "Extreme Speed": "NORM", "Return": "NORM", "Self-Destruct": "NORM", "Egg Bomb": "NORM", "Swords Dance": "NORM", "Headbutt": "NORM", "Focus Energy": "NORM", "Lovely Kiss": "NORM", "Double Slap": "NORM", "Protect": "NORM", "Mega Punch": "NORM", "Fake Out": "NORM", "Horn Drill": "NORM", "Stomp": "NORM", "Slam": "NORM", "Detect": "NORM", "Sonic Boom": "NORM", "Tri Attack": "NORM", "Supersonic": "NORM", "Double-Edge": "NORM", "Take Down": "NORM", "Roar": "NORM", "Swift": "NORM"
+        };
+
+        const TYPE_BADGE_STYLES = {
+            FIRE: "text-rose-400",
+            WATR: "text-sky-400",
+            GRSS: "text-emerald-400",
+            ELEC: "text-amber-400",
+            ICE:  "text-cyan-400",
+            FGHT: "text-orange-400",
+            POIS: "text-fuchsia-400",
+            GRND: "text-amber-500",
+            FLY:  "text-indigo-300",
+            PSYC: "text-pink-400",
+            BUG:  "text-lime-400",
+            ROCK: "text-stone-400",
+            GHST: "text-purple-400",
+            DRGN: "text-indigo-400",
+            DARK: "text-purple-300",
+            STEL: "text-slate-300",
+            NORM: "text-slate-400"
+        };
+
+        function getBestNatureForPokemon(gameKey, monName) {
+            const data = GAME_DATA[gameKey];
+            const lookupNames = monName.includes("/")
+                ? monName.split("/").map(s => s.trim())
+                : [monName.trim()];
+
+            // 1. Check Special Highlights first (e.g., Hoenn Starters, Any Nature, Split Choice)
+            for (const group of data.specialHighlights) {
+                for (const item of group.items) {
+                    if (lookupNames.includes(item.name)) {
+                        if (item.note === "Timid & Modest about even (Trade)") return "Timid / Modest";
+                        if (item.note === "Brave or Adamant") return "Adamant / Brave";
+                        if (item.note === "Lonely or Adamant") return "Adamant / Lonely";
+                        if (item.note) return item.note;
+                    }
+                }
+            }
+
+            // 2. Search across byNature map from Module 1 ("1. Best Natures")
+            const matchedNatures = [];
+            for (const [nature, list] of Object.entries(data.byNature)) {
+                if (list.some(p => lookupNames.includes(p.name))) {
+                    matchedNatures.push(nature);
+                }
+            }
+
+            if (matchedNatures.length > 0) {
+                return matchedNatures.join(" / ");
+            }
+            return "Any Nature";
+        }
+
+        const STORY_TEAMS_DATA = {
+            FRLG: [
+                {
+                    name: "Team Charizard",
+                    roster: [
+                        { id: 6, mon: "Charizard", moves: ["Flamethrower", "Fly", "Dragon Claw", "Metal Claw"] },
+                        { id: 34, mon: "Nidoking", moves: ["Thrash", "Earthquake", "Dig", "Ice Beam"] },
+                        { id: 45, mon: "Vileplume", moves: ["Giga Drain", "Sleep Powder", "Acid / Toxic", "Stun Spore"] },
+                        { id: 135, mon: "Jolteon", moves: ["Thunderbolt", "Pin Missile", "Double Kick", "Quick Attack"] },
+                        { id: 143, mon: "Snorlax", moves: ["Body Slam / Double-Edge", "Earthquake", "Shadow Ball", "Rest"] },
+                        { id: 55, mon: "Golduck", moves: ["Surf", "Calm Mind", "Ice Beam", "Brick Break"] }
+                    ],
+                    gyms: [
+                        { target: "Brock", badges: ["1st Gym", "Rock"], plan: "Level Charmander to 13 before the fight so it learns Metal Claw, using Steel-type attacks to hit Geodude and Onix super effectively." },
+                        { target: "Misty", badges: ["2nd Gym", "Water"], plan: "Catch an Oddish north of Cerulean on Route 24 and grind it to 18 to learn Sleep Powder, putting Starmie to sleep so it cannot keep using Recover." },
+                        { target: "Lt. Surge", badges: ["3rd Gym", "Electric"], plan: "Use Nidoking (evolved with a Moon Stone after evolving at level 16), whose Ground typing makes it immune to electric moves, and teach it the Dig TM from Cerulean to hit his whole team super effectively." },
+                        { target: "Sabrina", badges: ["6th Gym", "Psychic"], plan: "Wake Snorlax on Route 12 with the Poké Flute and teach it Shadow Ball from the game corner; because ghost moves are physical in FireRed, they run off Snorlax's high attack against her psychic types." },
+                        { target: "Blaine & Giovanni", badges: ["7th & 8th Gyms", "Fire / Ground"], plan: "Catch a Golduck in Seafoam Islands on the way to Cinnabar and use Surf, taking advantage of its 95 special attack to handle both Blaine and Giovanni." }
+                    ]
+                },
+                {
+                    name: "Team Charizard 2",
+                    roster: [
+                        { id: 6, mon: "Charizard", moves: ["Flamethrower", "Slash", "Wing Attack", "Dig"] },
+                        { id: 57, mon: "Primeape", moves: ["Cross Chop", "Seismic Toss", "Low Kick", "Aerial Ace"] },
+                        { id: 130, mon: "Gyarados", moves: ["Surf", "Bite", "Hydro Pump", "Strength"] },
+                        { id: 51, mon: "Dugtrio", moves: ["Earthquake", "Rock Tomb", "Slash", "Dig"] },
+                        { id: 94, mon: "Gengar", moves: ["Hypnosis", "Shadow Ball", "Dream Eater", "Night Shade"] },
+                        { id: 131, mon: "Lapras", moves: ["Ice Beam", "Body Slam", "Surf", "Confuse Ray"] }
+                    ],
+                    gyms: [
+                        { target: "Brock", badges: ["1st Gym", "Rock"], plan: "Catch a Mankey on Route 22 and save Low Kick for Onix, as it hits harder on heavier targets." },
+                        { target: "Misty", badges: ["2nd Gym", "Water"], plan: "Buy the Magikarp outside Mt. Moon, evolve it into Gyarados at level 20 so it learns Bite, and use it against Starmie because Starmie is part Psychic." },
+                        { target: "Lt. Surge", badges: ["3rd Gym", "Electric"], plan: "Find a Dugtrio at level 29 or higher in Diglett's Cave instead of relying on a lower-level Diglett." },
+                        { target: "Koga", badges: ["5th Gym", "Poison"], plan: "Catch a Gastly at level 15 or lower in Pokémon Tower so it still knows Hypnosis, evolve it (to Haunter or Gengar), have it learn Dream Eater at level 31, and put Koga's Psychic-weak team to sleep before attacking." }
+                    ]
+                },
+                {
+                    name: "Team Venusaur",
+                    roster: [
+                        { id: 3, mon: "Venusaur", moves: ["Razor Leaf", "Sleep Powder", "Giga Drain", "Leech Seed"] },
+                        { id: 65, mon: "Kadabra / Alakazam", moves: ["Psychic", "Calm Mind", "Recover", "Shock Wave"] },
+                        { id: 51, mon: "Dugtrio", moves: ["Earthquake", "Rock Tomb", "Slash", "Aerial Ace"] },
+                        { id: 59, mon: "Arcanine", moves: ["Flamethrower", "Bite", "Extreme Speed", "Strength"] },
+                        { id: 131, mon: "Lapras", moves: ["Surf", "Thunderbolt", "Ice Beam", "Body Slam"] },
+                        { id: 125, mon: "Electabuzz", moves: ["Thunderbolt", "Brick Break", "Psychic", "Light Screen"] }
+                    ],
+                    gyms: [
+                        { target: "Brock & Misty", badges: ["1st & 2nd Gyms", "Rock / Water"], plan: "Both are weak to Grass-type moves, giving you an easy start. Level your Bulbasaur to Level 10 before Brock so it learns Vine Whip, which handles both early gyms." },
+                        { target: "Lt. Surge", badges: ["3rd Gym", "Electric"], plan: "Use a Level 29 wild Dugtrio caught in Diglett's Cave (which already knows Dig) to hit Lt. Surge's entire Electric-type team super effectively." },
+                        { target: "Erika", badges: ["4th Gym", "Grass"], plan: "Catch a Growlithe (a FireRed exclusive that knows Ember) on Route 8 on the way to Celadon. Evolve it into Arcanine with a Fire Stone from the department store before Erika's gym, as all three of her Pokémon are weak to Fire and her team reaches up to Level 29." },
+                        { target: "Koga", badges: ["5th Gym", "Poison"], plan: "Let Kadabra handle Koga, since all of his Pokémon are pure Poison-type. Kadabra learns Confusion upon evolving at Level 16 and learns Psychic at Level 36, meaning you don't even need the TM." },
+                        { target: "Blaine", badges: ["7th Gym", "Fire"], plan: "Teach Lapras (received at Level 25 on the 7th floor of Silph Co.) Surf before facing Blaine, since Water beats his Fire-type Pokémon." },
+                        { target: "Giovanni", badges: ["8th Gym", "Ground"], plan: "Have Lapras learn Ice Beam at Level 31, as Giovanni's entire team is weak to Ice." }
+                    ]
+                },
+                {
+                    name: "Team Blastoise",
+                    roster: [
+                        { id: 9, mon: "Blastoise", moves: ["Surf", "Bite", "Ice Beam", "Strength"] },
+                        { id: 26, mon: "Raichu", moves: ["Thunderbolt", "Quick Attack", "Thunder Wave", "Brick Break"] },
+                        { id: 75, mon: "Graveler", moves: ["Earthquake", "Rock Tomb", "Rock Blast", "Self-Destruct"] },
+                        { id: 22, mon: "Fearow", moves: ["Drill Peck", "Return", "Aerial Ace", "Fly"] },
+                        { id: 103, mon: "Exeggutor", moves: ["Psychic", "Egg Bomb", "Giga Drain", "Hypnosis"] },
+                        { id: 144, mon: "Articuno", moves: ["Ice Beam", "Steel Wing", "Water Pulse", "Agility"] }
+                    ],
+                    gyms: [
+                        { target: "Brock", badges: ["1st Gym", "Rock"], plan: "Use Squirtle with Bubble (learned at level 7). Because Geodude and Onix are Rock/Ground types, Water attacks deal 4x super-effective damage." },
+                        { target: "Misty", badges: ["2nd Gym", "Water"], plan: "Catch a Pikachu in Viridian Forest (a 5% encounter rate) and use Thundershock against her Water-type team, including Starmie. Hold off on using a Thunder Stone until Pikachu learns Thunderbolt at level 26, since Raichu learns no new moves by leveling up." },
+                        { target: "Lt. Surge", badges: ["3rd Gym", "Electric"], plan: "Catch a Geodude in Mt. Moon so it can learn Magnitude by level 16. Ground types are immune to Shock Wave, and all three of Lt. Surge's Pokémon are weak to Magnitude." },
+                        { target: "Erika", badges: ["4th Gym", "Grass"], plan: "Catch a Spearow on Route 9 and teach it the Aerial Ace TM from the same route. Once it evolves into Fearow by level 20, Aerial Ace hits all three of Erika's Grass-type Pokémon super effectively." },
+                        { target: "Koga", badges: ["5th Gym", "Poison"], plan: "Catch an Exeggcute in the Safari Zone and evolve it with a Leaf Stone from Celadon City so it keeps Confusion and gets a 125 Special Attack stat. While Koffing and Weezing have Levitate (making Magnitude miss), Confusion hits all four of Koga's Pokémon for double damage." },
+                        { target: "Rival / Champion", badges: ["Champion", "Mixed"], plan: "Add Articuno from the bottom of Seafoam Islands (level 50, knows Ice Beam). Save beforehand since it takes many Ultra Balls, and use Ice Beam for super-effective coverage against half of your rival's team, including Venusaur." }
+                    ]
+                },
+                {
+                    name: "Team Jolteon",
+                    roster: [
+                        { id: 135, mon: "Jolteon", moves: ["Shock Wave", "Pin Missile", "Double Kick", "Thunder Wave"] },
+                        { id: 3, mon: "Venusaur", moves: ["Razor Leaf", "Sleep Powder", "Giga Drain", "Leech Seed"] },
+                        { id: 123, mon: "Scyther", moves: ["Wing Attack", "Swords Dance", "Slash", "Quick Attack"] },
+                        { id: 105, mon: "Marowak", moves: ["Bonemerang", "Headbutt", "Rock Tomb", "Focus Energy"] },
+                        { id: 124, mon: "Jynx", moves: ["Ice Punch", "Lovely Kiss", "Psychic", "Double Slap"] },
+                        { id: 62, mon: "Poliwrath", moves: ["Brick Break", "Hypnosis", "Surf", "Submission"] }
+                    ],
+                    gyms: [
+                        { target: "Misty", badges: ["2nd Gym", "Water"], plan: "Use Bulbasaur (kept un-evolved until level 20 by pressing B at level 16) so it learns Razor Leaf two levels earlier than Ivysaur. Its Razor Leaf out-damages what Misty's Starmie can heal back with Recover." },
+                        { target: "Erika", badges: ["4th Gym", "Grass"], plan: "Buy the level 25 Scyther from the Celadon Game Corner for 5,500 coins and level it to 26 so it learns Wing Attack. All three of Erika's Pokémon are weak to Flying moves, and her Giga Drain barely scratches Scyther." },
+                        { target: "Sabrina", badges: ["6th Gym", "Psychic"], plan: "Catch a Cubone holding a Thick Club (roughly a 1 in 20 chance) in Pokémon Tower once you have the Silph Scope. The Thick Club doubles its Attack, and once Cubone learns Bonemerang at level 25 (evolving into Marowak at 28), a single Bonemerang can knock out every Pokémon Sabrina uses." },
+                        { target: "Giovanni", badges: ["8th Gym", "Ground"], plan: "Electric moves won't work against his Ground-type team, so trade a Poliwhirl (fished with the Super Rod on Route 25) for Jynx in Cerulean City. Jynx's Ice Punch at level 25 hits all five of Giovanni's Pokémon super effectively." }
+                    ]
+                },
+                {
+                    name: "Team Flareon",
+                    roster: [
+                        { id: 136, mon: "Flareon", moves: ["Flamethrower", "Bite", "Return", "Quick Attack"] },
+                        { id: 9, mon: "Blastoise", moves: ["Surf", "Brick Break", "Bite", "Protect"] },
+                        { id: 115, mon: "Kangaskhan", moves: ["Mega Punch", "Bite", "Fake Out", "Rock Tomb"] },
+                        { id: 112, mon: "Rhydon", moves: ["Rock Blast", "Horn Drill", "Earthquake", "Stomp"] },
+                        { id: 114, mon: "Tangela", moves: ["Giga Drain", "Stun Spore", "Sleep Powder", "Slam"] },
+                        { id: 145, mon: "Zapdos", moves: ["Drill Peck", "Thunder Wave", "Thunder", "Detect"] }
+                    ],
+                    gyms: [
+                        { target: "Brock", badges: ["1st Gym", "Rock"], plan: "Level Squirtle up to level 13 before facing him. Its Water Gun can one-shot both his Geodude and his Onix." },
+                        { target: "Sabrina", badges: ["6th Gym", "Psychic"], plan: "Use Kangaskhan with Mega Punch (which it already knows when caught in the Safari Zone) against her Alakazam. Because Alakazam has a low base defense of 45, a single Mega Punch can take out roughly three-quarters of its health." },
+                        { target: "Blaine", badges: ["7th Gym", "Fire"], plan: "Catch a Rhyhorn in the Safari Zone (which learns Rock Blast at level 29 and evolves into Rhydon at level 42). Since all four of Blaine's Pokémon are pure Fire-type, Rock Blast deals double damage on every hit while Rhyhorn/Rhydon only takes half damage from Fire moves." },
+                        { target: "Giovanni", badges: ["8th Gym", "Ground"], plan: "Catch a Tangela on Route 21 once you can use Surf and teach it the Giga Drain TM obtained from Erika. Grass resists Earthquake, and by level 40, Giga Drain can one-shot his Dugtrio as well as both of his Rhydon." }
+                    ]
+                },
+                {
+                    name: "Team Vaporeon",
+                    roster: [
+                        { id: 134, mon: "Vaporeon", moves: ["Surf", "Bite", "Ice Beam", "Acid Armor"] },
+                        { id: 6, mon: "Charizard", moves: ["Flamethrower", "Dragon Claw", "Wing Attack", "Slash"] },
+                        { id: 57, mon: "Primeape", moves: ["Cross Chop", "Rock Tomb", "Low Kick", "Seismic Toss"] },
+                        { id: 15, mon: "Beedrill", moves: ["Twineedle", "Aerial Ace", "Pin Missile", "Agility"] },
+                        { id: 97, mon: "Hypno", moves: ["Psychic", "Hypnosis", "Headbutt", "Calm Mind"] },
+                        { id: 82, mon: "Magneton", moves: ["Thunder", "Thunder Wave", "Spark", "Sonic Boom"] }
+                    ],
+                    gyms: [
+                        { target: "Brock", badges: ["1st Gym", "Rock"], plan: "Catch a Mankey on Route 22 (which evolves into Primeape at level 28) and use Low Kick. Because Low Kick deals more damage to heavier targets, it hits Brock's heavy Onix at full power and takes it out in two hits." },
+                        { target: "Misty", badges: ["2nd Gym", "Water"], plan: "Catch a Weedle in Viridian Forest, evolve it into Kakuna at level 7 and Beedrill at level 10, and have it learn Twineedle at level 20. Bug-type attacks hit Misty's Starmie super effectively because it is part Psychic-type." },
+                        { target: "Erika", badges: ["4th Gym", "Grass"], plan: "Pick Charmander as your starter (evolving into Charmeleon at level 16 and Charizard at level 36) and teach Charmeleon Flamethrower at level 34. It can one-shot all three of Erika's Pokémon before Vileplume has a chance to put you to sleep." },
+                        { target: "Koga", badges: ["5th Gym", "Poison"], plan: "Catch a Drowzee on Route 11 east of Vermilion (evolving into Hypno at level 26) and have it learn Psychic at level 35. Since all of Koga's Pokémon are pure Poison-types, Psychic one-shots both of his Koffing and takes out Weezing in two hits." },
+                        { target: "Blaine", badges: ["7th Gym", "Fire"], plan: "Get Surf for Vaporeon from the Safari Zone and use it to sweep almost everything Blaine has." },
+                        { target: "Giovanni", badges: ["8th Gym", "Ground"], plan: "Use Vaporeon with Surf against Giovanni's gym team to one-shot most of his Pokémon (and use Water Pulse earlier against Giovanni's Onix and Rhyhorn under the Game Corner)." }
+                    ]
+                }
+            ],
+            RSE: [
+                {
+                    name: "Team Blaziken",
+                    roster: [
+                        { id: 257, mon: "Blaziken", moves: ["Blaze Kick", "Aerial Ace", "Brick Break", "Bulk Up"] },
+                        { id: 272, mon: "Ludicolo", moves: ["Surf", "Rain Dance", "Giga Drain", "Fake Out"] },
+                        { id: 282, mon: "Gardevoir", moves: ["Psychic", "Thunderbolt", "Calm Mind", "Shadow Ball"] },
+                        { id: 340, mon: "Whiscash", moves: ["Earthquake", "Amnesia", "Surf", "Rest"] },
+                        { id: 310, mon: "Manectric", moves: ["Shock Wave", "Bite", "Thunder", "Thunder Wave"] },
+                        { id: 365, mon: "Walrein", moves: ["Ice Beam", "Body Slam", "Surf", "Earthquake"] }
+                    ],
+                    gyms: [
+                        { target: "Roxanne", badges: ["1st Gym", "Rock"], plan: "Because her rock-type Pokémon resist fire, level up Torchic in Petalburg Woods until it evolves into Combusken at level 16. Once it evolves, it learns Double Kick, which hits all three of her Pokémon for weakness damage." },
+                        { target: "Brawly", badges: ["2nd Gym", "Fighting"], plan: "Use Ralts once it evolves into Kirlia at level 20 (or uses Confusion, learned at level 6). Both his Machop and Makuhita are weak to psychic moves and take double damage." },
+                        { target: "Wattson", badges: ["3rd Gym", "Electric"], plan: "Use Barboach or its evolution Whiscash (evolves at level 30). Barboach learns Magnitude at level 16, dealing four times the damage to Magneton, while its ground typing makes it immune to the Shock Wave and electric attacks his whole team uses." },
+                        { target: "Winona", badges: ["6th Gym", "Flying"], plan: "Catch an Electrike on Route 118, evolve it into Manectric at level 26, and teach it Wattson's Shock Wave TM. Pelipper takes four times the damage, Swablu and Skarmory take double damage, and Shock Wave never misses—bypassing Skarmory's Sand Attack." }
+                    ]
+                },
+                {
+                    name: "Team Swampert",
+                    roster: [
+                        { id: 260, mon: "Swampert", moves: ["Surf", "Ice Beam", "Earthquake", "Protect"] },
+                        { id: 302, mon: "Sableye", moves: ["Shadow Ball", "Night Shade", "Faint Attack", "Confuse Ray"] },
+                        { id: 67, mon: "Machoke", moves: ["Brick Break", "Revenge", "Bulk Up", "Rock Tomb"] },
+                        { id: 227, mon: "Skarmory", moves: ["Aerial Ace", "Toxic", "Steel Wing", "Agility"] },
+                        { id: 171, mon: "Lanturn", moves: ["Thunderbolt", "Confuse Ray", "Surf", "Thunder Wave"] },
+                        { id: 373, mon: "Salamence", moves: ["Dragon Claw", "Fly", "Flamethrower", "Protect"] }
+                    ],
+                    gyms: [
+                        { target: "Roxanne", badges: ["1st Gym", "Rock"], plan: "Level Mudkip to 10 beforehand so it learns Water Gun, which deals four times the damage to her Geodude." },
+                        { target: "Brawly", badges: ["2nd Gym", "Fighting"], plan: "Catch a Sableye on the lowest floor of Granite Cave (1 in 5 encounter rate). Because his team only uses Fighting-type moves and Sableye is part Ghost-type, his attacks cannot touch it. Sableye already knows Night Shade, dealing damage equal to its level." },
+                        { target: "Wattson", badges: ["3rd Gym", "Electric"], plan: "Evolve Mudkip into Marshtomp at level 16 to gain the Ground typing, making Wattson's Shock Wave ineffective." },
+                        { target: "Norman", badges: ["5th Gym", "Normal"], plan: "Catch a Machop in Fiery Path (evolves into Machoke at level 28; Machamp requires trading). Teach or have it learn Revenge at level 25, which doubles in power when hit first—ideal since it is slower than Norman's Normal-type Pokémon." },
+                        { target: "Rival Grovyle", badges: ["Route 119", "Grass"], plan: "Catch a rare Skarmory on Route 113 and level it to 29 for Air Cutter. Its Steel and Flying types resist Grass, reducing Leaf Blade to a quarter damage." },
+                        { target: "Juan", badges: ["8th Gym", "Water"], plan: "Use Dive on Route 124 to catch a Chinchou (evolves into Lanturn at level 27). It takes half damage from the Water Pulse used across Juan's team, and Spark hits three of his five Pokémon for double damage." },
+                        { target: "Drake", badges: ["Elite Four", "Dragon"], plan: "Use Waterfall deep in Meteor Falls to catch Bagon (evolves into Shelgon at 30 and Salamence at 50). Grab the Dragon Claw TM in the same room to counter Drake's team, where every Pokémon is part Dragon-type." }
+                    ]
+                },
+                {
+                    name: "Team Swampert 2",
+                    roster: [
+                        { id: 260, mon: "Swampert", moves: ["Surf", "Ice Beam", "Earthquake", "Protect"] },
+                        { id: 282, mon: "Gardevoir", moves: ["Psychic", "Thunderbolt", "Calm Mind", "Shadow Ball"] },
+                        { id: 297, mon: "Hariyama", moves: ["Brick Break", "Knock Off", "Vital Throw", "Bulk Up"] },
+                        { id: 310, mon: "Manectric", moves: ["Thunderbolt", "Quick Attack", "Bite", "Thunder Wave"] },
+                        { id: 332, mon: "Cacturne", moves: ["Giga Drain", "Needle Arm", "Faint Attack", "Leech Seed"] },
+                        { id: 362, mon: "Glalie", moves: ["Ice Beam", "Earthquake", "Crunch", "Protect"] }
+                    ],
+                    gyms: [
+                        { target: "Roxanne", badges: ["1st Gym", "Rock"], plan: "Use Mudkip around level 13 with Water Gun to one-shot her Geodude." },
+                        { target: "Brawly", badges: ["2nd Gym", "Fighting"], plan: "Grind Ralts to around level 18 and use Confusion twice to take out each of his Fighting-type Pokémon." },
+                        { target: "Wattson", badges: ["3rd Gym", "Electric"], plan: "Evolve Mudkip into Marshtomp (at level 16) and use Mud Shot for 4x damage against Magnemite and Magneton, which also cannot hurt you with Electric moves." },
+                        { target: "Norman", badges: ["5th Gym", "Normal"], plan: "Evolve Makuhita into Hariyama (at level 24) so its Fighting moves deal double damage to his team. Around level 30, Vital Throw takes out roughly half of Slaking's health, and Slaking only attacks every other turn." },
+                        { target: "Winona", badges: ["6th Gym", "Flying"], plan: "Evolve Electrike into Manectric (at level 26) and use Spark (learned at level 20) to one-shot Pelipper, while keeping Manectric away from Altaria because of Earthquake." },
+                        { target: "Tate & Liza", badges: ["7th Gym", "Psychic"], plan: "Evolve Cacnea into Cacturne (at level 32) and use Feint Attack (learned at level 29). Because Cacturne is a Dark type, Lunatone's Psychic attacks cannot hurt it." }
+                    ]
+                },
+                {
+                    name: "Team Sceptile",
+                    roster: [
+                        { id: 254, mon: "Sceptile", moves: ["Leaf Blade", "Aerial Ace", "Earthquake", "Quick Attack"] },
+                        { id: 279, mon: "Pelipper", moves: ["Surf", "Fly", "Ice Beam", "Protect"] },
+                        { id: 297, mon: "Hariyama", moves: ["Brick Break", "Knock Off", "Bulk Up", "Strength"] },
+                        { id: 323, mon: "Camerupt", moves: ["Overheat", "Rock Slide", "Earthquake", "Amnesia"] },
+                        { id: 82, mon: "Magneton", moves: ["Thunderbolt", "Thunder Wave", "Tri Attack", "Supersonic"] },
+                        { id: 359, mon: "Absol", moves: ["Swords Dance", "Slash", "Shadow Ball", "Iron Tail"] }
+                    ],
+                    gyms: [
+                        { target: "Roxanne", badges: ["1st Gym", "Rock"], plan: "Use Treecko (which learns Absorb at level 6) to take down her two Geodude, as they take four times damage from Grass moves." },
+                        { target: "Brawly", badges: ["2nd Gym", "Fighting"], plan: "Use Wingull (caught on Route 104) once it learns Wing Attack at level 13, since all three of Brawly's Pokémon are weak to it." },
+                        { target: "Wattson", badges: ["3rd Gym", "Electric"], plan: "Use Makuhita (from Granite Cave) with Vital Throw (learned at level 13) to hit his Magneton for double damage, since Magneton resists Grass." },
+                        { target: "Flannery", badges: ["4th Gym", "Fire"], plan: "Use Numel (from Route 112, evolving into Camerupt at level 33) with Magnitude (learned at level 19), because all of her team is weak to Ground and resists or takes reduced damage from Fire." },
+                        { target: "Winona", badges: ["6th Gym", "Flying"], plan: "Use Magneton (evolved from a Magnemite caught in New Mauville at level 30) to tank her Pokémon's Aerial Ace moves for a quarter damage, but switch out when Altaria appears since it knows Earthquake." },
+                        { target: "Tate & Liza", badges: ["7th Gym", "Psychic"], plan: "Use Absol (from Route 120) equipped with the Shadow Ball TM (from Mount Pyre), as Dark types are immune to Psychic and Shadow Ball hits all four of their Pokémon for super-effective damage." }
+                    ]
+                },
+                {
+                    name: "Team Sceptile 2",
+                    roster: [
+                        { id: 254, mon: "Sceptile", moves: ["Leaf Blade", "Dragon Claw", "Earthquake", "Quick Attack"] },
+                        { id: 282, mon: "Gardevoir", moves: ["Psychic", "Shock Wave", "Calm Mind", "Shadow Ball"] },
+                        { id: 184, mon: "Azumarill", moves: ["Rollout", "Double-Edge", "Brick Break", "Surf"] },
+                        { id: 310, mon: "Manectric", moves: ["Thunderbolt", "Quick Attack", "Bite", "Thunder Wave"] },
+                        { id: 214, mon: "Heracross", moves: ["Brick Break", "Rock Tomb", "Megahorn", "Strength"] },
+                        { id: 362, mon: "Glalie", moves: ["Ice Beam", "Headbutt", "Crunch", "Protect"] }
+                    ],
+                    gyms: [
+                        { target: "Roxanne", badges: ["1st Gym", "Rock"], plan: "Teach Bullet Seed (obtained just past Petalburg Woods) to Treecko or Grovyle. Because it hits two to five times, it deals roughly double the damage of Absorb against her Nosepass." },
+                        { target: "Brawly", badges: ["2nd Gym", "Fighting"], plan: "Catch a Ralts on Route 102 and have it learn Confusion at level 6. It hits both Machop and Makuhita for super-effective damage; after some grinding, a level 19 Ralts can solo the gym." },
+                        { target: "Flannery", badges: ["4th Gym", "Fire"], plan: "Catch a Marill on Route 112 with the Huge Power ability (which doubles its Attack) and evolve it into Azumarill at level 18. Use Rollout (learned at level 15) against Slugma and Torkoal for double damage, and use Water Gun against her other two Pokémon for four times the damage." },
+                        { target: "Winona", badges: ["6th Gym", "Flying"], plan: "Catch a Manectric on Route 118 and reach level 30 so it outspeeds her team, using Spark to one-hit Pelipper. Since Altaria's Earthquake is super effective against Manectric, switch into Azumarill and hit Altaria with Rollout for double damage." }
+                    ]
+                },
+                {
+                    name: "Team Cradily",
+                    roster: [
+                        { id: 346, mon: "Cradily", moves: ["Giga Drain", "Ancient Power", "Bullet Seed", "Amnesia"] },
+                        { id: 257, mon: "Blaziken", moves: ["Overheat", "Brick Break", "Blaze Kick", "Bulk Up"] },
+                        { id: 262, mon: "Mightyena", moves: ["Crunch", "Dig", "Take Down", "Roar"] },
+                        { id: 130, mon: "Gyarados", moves: ["Surf", "Dragon Dance", "Strength", "Ice Beam"] },
+                        { id: 330, mon: "Flygon", moves: ["Earthquake", "Dragon Breath", "Fly", "Crunch"] },
+                        { id: 101, mon: "Electrode", moves: ["Thunderbolt", "Light Screen", "Swift", "Spark"] }
+                    ],
+                    gyms: [
+                        { target: "Roxanne", badges: ["1st Gym", "Rock"], plan: "Catch a Poochyena early on and level it to around 15. Because Bite is a special move in this game and Roxanne's Geodude have a low base Special Defense of 30, Bite can take both of them out." },
+                        { target: "Flannery", badges: ["4th Gym", "Fire"], plan: "Fish up a Magikarp in Dewford using the Old Rod, evolve it into Gyarados at level 20, and teach or have it learn Dragon Rage at level 25. Because Dragon Rage always deals 40 damage and Fire moves only do half damage to Gyarados, it can beat each of Flannery's Pokémon one-on-one." },
+                        { target: "Winona", badges: ["6th Gym", "Flying"], plan: "Use the Overheat TM from Flannery on Combusken (your starter evolution from Torchic). While Cradily's Grass moves barely scratch Winona's Steel-type Skarmory, Combusken's Overheat can one-shot it." }
+                    ]
+                }
+            ]
+        };
 
         // =========================================================================
-        // 4. BATTLE FRONTIER ROSTER DATASET (EXTRACTED FROM PDF)
+        // 3. APP STATE & INITIALIZATION
         // =========================================================================
-        const BATTLE_FRONTIER_RAW = [
-            [1,"Abra",1,"Lonely","TwistedSpoon","Mimic, Metronome, Flash, Seismic Toss","Synchronize / Inner Focus","255/0/0/0/0/255","254/83/59/246/146/279",279,"132/44/31/125/75/142",142],
-            [2,"Absol",1,"Adamant","BrightPowder","Razor Wind, Bite, Quick Attack, Future Sight","Pressure","255/255/0/0/0/0","334/394/156/167/156/186",186,"172/200/80/85/80/95",95],
-            [3,"Absol",2,"Adamant","Choice Band","Shadow Ball, Double-Edge, Aerial Ace, Iron Tail","Pressure","0/255/0/0/0/255","271/394/156/167/156/249",249,"140/200/80/85/80/127",127],
-            [4,"Aerodactyl",1,"Adamant","King's Rock","AncientPower, DragonBreath, Aerial Ace, Roar","Rock Head / Pressure","170/170/0/0/0/170","343/316/166/140/186/338",338,"176/161/85/72/95/171",171],
-            [5,"Aerodactyl",2,"Adamant","Choice Band","Hyper Beam, Earthquake, Aerial Ace, AncientPower","Rock Head / Pressure","170/170/0/0/0/170","343/316/166/140/186/338",338,"176/161/85/72/95/171",171],
-            [6,"Aerodactyl",3,"Hardy","King's Rock","Double-Edge, Rock Slide, Fire Blast, Dragon Claw","Rock Head / Pressure","0/255/0/255/0/0","301/309/166/219/186/296",296,"155/157/85/112/95/150",150],
-            [7,"Aerodactyl",4,"Hardy","King's Rock","Double-Edge, Earthquake, Bite, Fire Blast","Rock Head / Pressure","0/255/0/255/0/0","301/309/166/219/186/296",296,"155/157/85/112/95/150",150],
-            [8,"Aggron",1,"Adamant","Quick Claw","Earthquake, Iron Tail, Roar, Aerial Ace","Sturdy / Rock Head","255/255/0/0/0/0","344/350/396/140/156/136",136,"177/178/200/72/80/70",70],
-            [9,"Aggron",2,"Adamant","Scope Lens","Focus Punch, Earthquake, Thunder Wave, Rock Slide","Sturdy / Rock Head","255/255/0/0/0/0","344/350/396/140/156/136",136,"177/178/200/72/80/70",70],
-            [10,"Aggron",3,"Modest","BrightPowder","Thunder, Surf, Blizzard, Fire Blast","Sturdy / Rock Head","255/0/0/255/0/0","344/230/396/240/156/136",136,"177/117/200/123/80/70",70],
-            [11,"Aggron",4,"Adamant","Quick Claw","Double-Edge, Earthquake, Rock Slide, Aerial Ace","Sturdy / Rock Head","255/255/0/0/0/0","344/350/396/140/156/136",136,"177/178/200/72/80/70",70],
-            [12,"Aipom",1,"Relaxed","Silk Scarf","Sand-Attack, Fury Swipes, Agility, Baton Pass","Run Away / Pickup","255/255/0/0/0/0","314/239/160/116/146/185",185,"162/122/83/60/75/94",94],
-            [13,"Alakazam",1,"Modest","Focus Band","Fire Punch, Thunder Punch, Ice Punch, Thunder Wave","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
-            [14,"Alakazam",2,"Modest","Lum Berry","Calm Mind, Psychic, Thunder Wave, Recover","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
-            [15,"Alakazam",3,"Modest","Choice Band","Disable, Trick, Psychic, Skill Swap","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
-            [16,"Alakazam",4,"Modest","BrightPowder","ThunderPunch, Psychic, Fire Punch, Ice Punch","Synchronize / Inner Focus","0/0/255/255/0/0","251/122/189/405/206/276",276,"130/63/97/205/105/140",140],
-            [17,"Altaria",1,"Docile","Cheri Berry","Dragon Claw, Aerial Ace, Refresh, Body Slam","Natural Cure","255/255/0/0/0/0","354/239/216/176/246/196",196,"182/122/110/90/125/100",100],
-            [18,"Altaria",2,"Bold","Leftovers","Perish Song, DragonBreath, Pursuit, Attract","Natural Cure","170/0/170/0/170/0","333/158/283/176/288/196",196,"171/81/144/90/146/100",100],
-            [19,"Altaria",3,"Adamant","Lum Berry","Sing, Dragon Dance, Earthquake, Aerial Ace","Natural Cure","255/255/0/0/0/0","354/262/216/158/246/196",196,"182/134/110/81/125/100",100],
-            [20,"Altaria",4,"Docile","Shell Bell","Earthquake, Dragon Claw, Ice Beam, Flamethrower","Natural Cure","0/255/0/255/0/0","291/239/216/239/246/196",196,"150/122/110/122/125/100",100],
-            [21,"Ampharos",1,"Relaxed","Magnet","Thunder, Rain Dance, Thunder Wave, Attract","Static","255/0/0/255/0/0","384/186/204/329/216/131",131,"197/95/105/167/110/67",67],
-            [24,"Ampharos",4,"Modest","Lum Berry","Thunderbolt, Fire Punch, Thunder Wave, Reflect","Static","0/0/255/255/0/0","321/167/249/361/216/146",146,"165/85/127/183/110/75",75],
-            [28,"Arcanine",1,"Adamant","King's Rock","Flamethrower, ExtremeSpeed, Crunch, Body Slam","Intimidate / Flash Fire","0/255/0/0/0/255","321/350/196/212/196/289",289,"165/178/100/108/100/147",147],
-            [30,"Arcanine",3,"Modest","White Herb","Overheat, ExtremeSpeed, Crunch, Aerial Ace","Intimidate / Flash Fire","0/0/0/255/0/255","321/230/196/328/196/289",289,"165/117/100/167/100/147",147],
-            [36,"Armaldo",4,"Adamant","Choice Band","Earthquake, Double-Edge, Rock Slide, Aerial Ace","Battle Armor","255/255/0/0/0/0","354/383/236/158/196/126",126,"182/194/120/81/100/65",65],
-            [38,"Articuno",1,"Modest","Lum Berry","Ice Beam, Water Pulse, Icy Wind, Roar","Pressure","0/0/0/255/0/255","321/185/236/317/286/269",269,"165/94/120/161/145/137",137],
-            [39,"Articuno",2,"Impish","Leftovers","Substitute, Toxic, Double Team, Blizzard","Pressure","170/0/170/0/170/0","363/206/305/203/328/206",206,"186/105/155/103/166/105",105],
-            [60,"Blastoise",1,"Modest","Shell Bell","Hydro Pump, Rain Dance, Seismic Toss, Bite","Torrent","255/0/0/255/0/0","362/181/236/295/246/192",192,"186/93/120/150/125/98",98],
-            [66,"Blaziken",3,"Hardy","Salac Berry","Overheat, Earthquake, Endure, Reversal","Blaze","0/255/0/0/0/255","301/339/176/256/176/259",259,"155/172/90/130/90/132",132],
-            [67,"Blaziken",4,"Hardy","White Herb","Overheat, Earthquake, Rock Slide, ThunderPunch","Blaze","0/255/0/255/0/0","301/339/176/319/176/196",196,"155/172/90/162/90/100",100],
-            [68,"Blissey",1,"Bold","BrightPowder","Toxic, Double Team, Softboiled, Sing","Natural Cure / Serene Grace","0/0/255/0/255/0","651/50/130/186/369/146",146,"330/27/68/95/187/75",75],
-            [69,"Blissey",2,"Bold","Leftovers","Seismic Toss, Sing, Attract, Substitute","Natural Cure / Serene Grace","0/0/255/0/255/0","651/50/130/186/369/146",146,"330/27/68/95/187/75",75],
-            [72,"Breloom",1,"Jolly","King's Rock","Headbutt, Mach Punch, Sky Uppercut, Counter","Effect Spore","0/255/0/0/0/255","261/359/196/140/156/262",262,"135/182/100/72/80/134",134],
-            [74,"Breloom",3,"Adamant","Leftovers","Iron Tail, Focus Punch, Attract, Spore","Effect Spore","0/255/0/0/0/255","261/394/196/140/156/239",239,"135/200/100/72/80/122",122],
-            [90,"Charizard",1,"Modest","Focus Band","Fire Blast, Scary Face, Sunny Day, Roar","Blaze","0/0/0/255/0/255","297/183/192/348/206/299",299,"153/94/98/177/105/152",152],
-            [91,"Charizard",2,"Adamant","BrightPowder","Aerial Ace, Dragon Dance, Earthquake, SmokeScreen","Blaze","0/255/0/0/0/255","297/293/192/228/206/299",299,"153/149/98/116/105/152",152],
-            [92,"Charizard",3,"Modest","Lum Berry","Flamethrower, Bite, Dragon Claw, Brick Break","Blaze","0/0/0/255/0/255","297/183/192/348/206/299",299,"153/94/98/177/105/152",152],
-            [103,"Claydol",2,"Calm","Leftovers","Cosmic Power, Double Team, Earthquake, Psychic","Levitate","170/0/170/0/170/0","303/158/288/176/349/186",186,"156/81/146/90/177/95",95],
-            [118,"Cradily",1,"Relaxed","Leftovers","Giga Drain, Rock Slide, Confuse Ray, Barrier","Suction Cups","170/0/170/0/170/0","355/198/299/198/292/109",109,"182/101/152/101/148/57",57],
-            [126,"Crobat",3,"Adamant","Scope Lens","Screech, Double-Edge, Shadow Ball, Air Cutter","Inner Focus","0/255/0/0/0/255","311/306/196/158/196/359",359,"160/156/100/81/100/182",182],
-            [141,"Dodrio",1,"Adamant","Chesto Berry","Drill Peck, Sleep Talk, Tri Attack, Rest","Run Away / Early Bird","0/255/0/0/0/255","261/350/176/140/156/299",299,"135/178/90/72/80/152",152],
-            [147,"Donphan",2,"Jolly","Quick Claw","Earthquake, Rock Tomb, Endure, Flail","Sturdy","0/255/0/0/0/255","321/339/276/140/156/218",218,"165/172/140/72/80/112",112],
-            [152,"Dragonite",1,"Adamant","BrightPowder","Earthquake, Aerial Ace, Dragon Dance, Brick Break","Inner Focus","170/0/170/0/170/0","365/334/268/212/278/196",196,"187/169/136/108/141/100",100],
-            [157,"Dragonite",6,"Modest","Shell Bell","Flamethrower, Thunderbolt, Surf, Dragon Claw","Inner Focus","0/0/0/255/0/255","323/273/226/328/236/259",259,"166/139/115/167/120/132",132],
-            [164,"Dugtrio",1,"Adamant","Soft Sand","Earthquake, Sand Tomb, Tri Attack, Slash","Sand Veil / Arena Trap","0/255/0/0/0/255","211/284/136/122/176/339",339,"110/145/70/63/90/172",172],
-            [170,"Dusclops",1,"Impish","Leftovers","Confuse Ray, Will-O-Wisp, Seismic Toss, Pain Split","Pressure","170/0/170/0/170/0","263/176/371/140/338/86",86,"136/90/188/72/171/45",45],
-            [188,"Entei",1,"Modest","Chesto Berry","Flamethrower, Double Team, Calm Mind, Rest","Pressure","0/0/0/255/0/255","371/239/206/306/186/299",299,"190/121/105/156/95/152",152],
-            [196,"Espeon",3,"Modest","Lum Berry","Psychic, Wish, Reflect, Bite","Synchronize","0/0/0/255/0/255","271/149/156/394/226/319",319,"140/76/80/200/115/162",162],
-            [222,"Flygon",1,"Adamant","BrightPowder","Earthquake, Steel Wing, Faint Attack, Facade","Levitate","0/255/0/0/0/255","301/328/196/176/196/299",299,"155/167/100/90/100/152",152],
-            [234,"Gardevoir",3,"Modest","Lum Berry","Psychic, Ice Punch, Fire Punch, Magical Leaf","Synchronize / Trace","0/0/0/255/0/255","277/149/166/383/266/259",259,"143/76/85/194/135/132",132],
-            [237,"Gardevoir",6,"Timid","Lum Berry","Thunderbolt, Psychic, Will-O-Wisp, Destiny Bond","Synchronize / Trace","255/0/0/0/0/255","340/149/166/286/266/284",284,"175/76/85/145/135/145",145],
-            [241,"Gengar",1,"Timid","Leftovers","Hypnosis, Dream Eater, Confuse Ray, Attract","Levitate","170/0/0/170/0/170","303/149/156/338/186/327",327,"156/76/80/171/95/166",166],
-            [245,"Gengar",5,"Modest","BrightPowder","Psychic, Shadow Ball, Thunderbolt, Fire Punch","Levitate","0/0/0/255/0/255","261/149/156/394/186/319",319,"135/76/80/200/95/162",162],
-            [289,"Gyarados",4,"Adamant","Chesto Berry","Earthquake, Return, Dragon Dance, Rest","Intimidate","170/0/170/0/170/0","373/314/236/140/278/198",198,"191/160/120/72/141/101",101],
-            [292,"Hariyama",3,"Adamant","Quick Claw","Cross Chop, Earthquake, Rock Slide, Facade","Thick Fat / Guts","255/255/0/0/0/0","492/372/156/104/156/136",136,"251/189/80/54/80/70",70],
-            [297,"Heracross",2,"Jolly","Lum Berry","Megahorn, Earthquake, Attract, Bulk Up","Swarm / Guts","255/0/0/0/0/255","364/286/186/104/226/295",295,"187/145/95/54/115/150",150],
-            [298,"Heracross",3,"Adamant","BrightPowder","Megahorn, Earthquake, Rock Slide, Brick Break","Swarm / Guts","0/255/0/0/0/255","301/383/186/104/226/269",269,"155/194/95/54/115/137",137],
-            [310,"Houndoom",2,"Modest","Lum Berry","Fire Blast, Crunch, Roar, Rest","Early Bird / Flash Fire","0/0/0/255/0/255","291/194/136/350/196/289",289,"150/99/70/178/100/147",147],
-            [326,"Jolteon",1,"Modest","Cheri Berry","Thunderbolt, Thunder Wave, Protect, Attract","Volt Absorb","0/0/0/255/0/255","271/149/156/350/226/359",359,"140/76/80/178/115/182",182],
-            [329,"Jolteon",4,"Timid","King's Rock","Thunderbolt, Thunder Wave, Bite, Shadow Ball","Volt Absorb","0/0/0/255/0/255","271/149/156/319/226/394",394,"140/76/80/162/115/200",200],
-            [344,"Kangaskhan",3,"Jolly","Salac Berry","Reversal, Earthquake, Endure, Thunderbolt","Early Bird","0/255/0/0/0/255","351/289/196/104/196/306",306,"180/147/100/54/100/156",156],
-            [348,"Kingdra",1,"Modest","Lum Berry","Hydro Pump, DragonBreath, Icy Wind, Attract","Swift Swim","255/0/0/255/0/0","354/203/226/317/226/206",206,"182/103/115/161/115/105",105],
-            [366,"Lapras",4,"Modest","Lum Berry","Ice Beam, Psychic, Thunderbolt, Surf","Water Absorb / Shell Armor","255/0/0/255/0/0","464/185/196/295/226/156",156,"237/94/100/150/115/80",80],
-            [372,"Latias",1,"Modest","Lum Berry","Psychic, Thunderbolt, Ice Beam, Dragon Claw","Levitate","255/0/0/255/0/0","364/176/216/350/296/256",256,"187/90/110/178/150/130",130],
-            [380,"Latios",1,"Modest","Lum Berry","Thunderbolt, Ice Beam, Psychic, Dragon Claw","Levitate","255/0/0/255/0/0","364/194/196/394/256/256",256,"187/99/100/200/130/130",130],
-            [384,"Latios",5,"Modest","BrightPowder","Thunder Wave, Calm Mind, Dragon Claw, Recover","Levitate","170/0/170/0/170/0","343/194/238/325/298/256",256,"176/99/121/165/151/130",130],
-            [399,"Ludicolo",2,"Modest","Shell Bell","Surf, ThunderPunch, Ice Beam, Fire Punch","Swift Swim / Rain Dish","255/0/0/255/0/0","364/158/176/306/236/176",176,"187/81/90/156/120/90",90],
-            [400,"Ludicolo",3,"Bold","Leftovers","Leech Seed, Double Team, Giga Drain, Rain Dance","Swift Swim / Rain Dish","170/0/170/0/170/0","343/158/239/216/278/176",176,"176/81/122/110/141/90",90],
-            [405,"Machamp",1,"Adamant","Scope Lens","Rock Slide, Cross Chop, Counter, Scary Face","Guts","255/255/0/0/0/0","384/394/196/149/206/146",146,"197/200/100/76/105/75",75],
-            [428,"Manectric",1,"Modest","Magnet","Thunderbolt, Flash, Quick Attack, Roar","Static / Lightningrod","0/0/0/255/0/255","281/167/156/339/156/309",309,"145/85/80/172/80/157",157],
-            [439,"Marowak",3,"Adamant","Thick Club","Rock Slide, Swords Dance, Earthquake, Brick Break","Rock Head / Lightningrod","0/255/0/0/0/255","261/284/256/122/196/189",189,"135/145/130/63/100/97",97],
-            [456,"Metagross",1,"Adamant","Leftovers","Aerial Ace, Light Screen, Meteor Mash, Facade","Clear Body","0/170/0/0/170/170","301/382/296/203/258/218",218,"155/194/150/103/131/111",111],
-            [460,"Metagross",5,"Jolly","Quick Claw","Explosion, Earthquake, Rock Slide, Brick Break","Clear Body","170/170/0/0/0/170","343/348/296/203/216/239",239,"176/176/150/103/110/122",122],
-            [463,"Metagross",8,"Adamant","Quick Claw","Earthquake, Meteor Mash, Brick Break, Explosion","Clear Body","170/170/0/0/0/170","343/382/296/203/216/218",218,"176/194/150/103/110/111",111],
-            [470,"Milotic",2,"Modest","Focus Band","Safeguard, Mirror Coat, Ice Beam, Surf","Marvel Scale","255/0/0/255/0/0","394/140/194/328/286/198",198,"202/72/99/167/145/101",101],
-            [472,"Milotic",4,"Modest","Leftovers","Surf, Ice Beam, Recover, Mirror Coat","Marvel Scale","0/0/170/170/170/0","331/140/236/305/328/198",198,"170/72/120/155/166/101",101],
-            [485,"Moltres",3,"Modest","Chesto Berry","Double Team, Fire Blast, Sunny Day, Rest","Pressure","0/0/0/255/0/255","321/212/216/383/206/279",279,"165/108/110/194/105/142",142],
-            [502,"Nidoking",2,"Adamant","Shell Bell","Mega Kick, Earthquake, Shadow Ball, Brick Break","Poison Point","255/255/0/0/0/0","366/311/190/185/186/206",206,"188/158/97/94/95/105",105],
-            [567,"Porygon2",4,"Modest","BrightPowder","Psychic, Ice Beam, Thunderbolt, Recover","Trace","255/0/0/255/0/0","374/176/216/339/226/156",156,"192/90/110/172/115/80",80],
-            [585,"Raikou",1,"Modest","Chesto Berry","Thunderbolt, Thunder Wave, Calm Mind, Rest","Pressure","0/0/0/255/0/255","321/185/186/361/236/329",329,"165/94/95/183/120/167",167],
-            [599,"Regice",1,"Modest","Chesto Berry","Ice Beam, Thunderbolt, Amnesia, Rest","Clear Body","255/0/0/255/0/0","364/122/236/328/436/136",136,"187/63/120/167/220/70",70],
-            [605,"Regirock",1,"Adamant","White Herb","Earthquake, Rock Slide, Explosion, Superpower","Clear Body","255/255/0/0/0/0","364/328/436/122/236/136",136,"187/167/220/63/120/70",70],
-            [614,"Registeel",4,"Impish","Leftovers","AncientPower, Earthquake, Double Team, Thunder Wave","Clear Body","170/0/170/0/170/0","343/186/415/167/378/136",136,"176/95/210/85/191/70",70],
-            [623,"Rhydon",4,"Adamant","Quick Claw","Megahorn, Earthquake, Rock Slide, Horn Drill","Lightningrod / Rock Head","255/255/0/0/0/0","414/394/276/113/126/116",116,"212/200/140/58/65/60",60],
-            [632,"Salamence",4,"Adamant","BrightPowder","Double-Edge, Earthquake, Aerial Ace, Dragon Dance","Intimidate","255/255/0/0/0/0","394/405/196/230/196/236",236,"202/205/100/117/100/120",120],
-            [635,"Salamence",7,"Modest","Lum Berry","Flamethrower, Crunch, Brick Break, Dragon Claw","Intimidate","0/0/0/255/0/255","331/275/196/350/196/299",299,"170/139/100/178/100/152",152],
-            [640,"Sceptile",1,"Modest","Leftovers","Aerial Ace, Leech Seed, Leaf Blade, Detect","Overgrow","0/0/0/255/0/255","281/185/166/339/206/339",339,"145/94/85/172/105/172",172],
-            [645,"Scizor",2,"Adamant","Quick Claw","Silver Wind, Steel Wing, Swords Dance, Light Screen","Swarm","0/255/0/0/255/0","281/394/236/131/259/166",166,"145/200/120/67/132/85",85],
-            [673,"Shuckle",2,"Careful","Leftovers","Sandstorm, Dig, Double Team, Flash","Sturdy","0/0/255/0/255/0","181/56/559/50/614/46",46,"95/30/282/27/310/25",25],
-            [679,"Skarmory",2,"Careful","BrightPowder","Spikes, Roar, Drill Peck, Toxic","Keen Eye / Sturdy","170/170/0/0/170/0","313/238/316/104/239/176",176,"161/121/160/54/122/90",90],
-            [686,"Slaking",3,"Adamant","Choice Band","Shadow Ball, Earthquake, Aerial Ace, Brick Break","Truant","0/0/255/0/255/0","441/391/299/203/229/236",236,"225/198/152/103/117/120",120],
-            [704,"Snorlax",2,"Adamant","Chesto Berry","Earthquake, Rock Slide, Curse, Rest","Immunity / Thick Fat","170/0/170/0/170/0","503/281/208/149/298/96",96,"256/143/106/76/151/50",50],
-            [708,"Snorlax",6,"Adamant","Leftovers","Shadow Ball, Earthquake, Brick Break, Counter","Immunity / Thick Fat","0/255/255/0/0/0","461/350/229/149/256/96",96,"235/178/117/76/130/50",50],
-            [725,"Starmie",3,"Modest","Lum Berry","Psychic, Thunderbolt, Ice Beam, Recover","Illuminate / Natural Cure","0/0/0/255/0/255","261/167/206/328/206/329",329,"135/85/105/167/105/167",167],
-            [738,"Suicune",1,"Modest","Chesto Berry","Surf, Double Team, Calm Mind, Rest","Pressure","0/0/0/255/0/255","341/167/266/306/266/269",269,"175/85/135/156/135/137",137],
-            [751,"Swampert",1,"Adamant","Lum Berry","Earthquake, Counter, Rest, Curse","Torrent","170/0/170/0/170/0","383/281/258/185/258/156",156,"196/143/131/94/131/80",80],
-            [753,"Swampert",3,"Brave","Shell Bell","Earthquake, Surf, Ice Beam, Counter","Torrent","0/255/0/255/0/0","341/350/216/269/216/140",140,"175/178/110/137/110/72",72],
-            [761,"Tauros",1,"Adamant","Persim Berry","Earthquake, Thrash, Swagger, Facade","Intimidate","0/255/0/0/0/255","291/328/226/104/176/319",319,"150/167/115/54/90/162",162],
-            [782,"Typhlosion",1,"Modest","Focus Band","SmokeScreen, Fire Blast, Sunny Day, Roar","Blaze","0/0/0/255/0/255","297/183/192/348/206/299",299,"153/94/98/177/105/152",152]
-        ];
-
-        // =========================================================================
-        // 5. APP STATE & INITIALIZATION
-        // =========================================================================
-        let activeModule = 'natures'; // 'natures' | 'postgame' | 'ditto' | 'frontier'
+        let activeModule = 'natures'; // 'natures' | 'storyteams' | 'postgame' | 'frontier'
         let activeGame = 'FRLG';
         let currentView = 'cards';
         let searchQuery = '';
         let statFilter = 'ALL';
 
+        // Story Teams Sub-state
+        let activeStoryGame = 'FRLG';
+        let storySearchQuery = '';
+
         // Post-Game Sub-state
         let activePgTab = 'tms';
         let pgSearchQuery = '';
-
-        // Battle Frontier Sub-state
-        let bfSearchQuery = '';
-        let bfSelectedNature = 'ALL';
-        let bfPage = 1;
-        const BF_PER_PAGE = 25;
 
         // DOM Elements
         const appBody = document.getElementById('appBody');
@@ -741,11 +1366,11 @@
         const resetAllBtn = document.getElementById('resetAllBtn');
 
         // =========================================================================
-        // 6. MODULE SWITCHING CONTROLLER
+        // 4. MODULE SWITCHING CONTROLLER
         // =========================================================================
         function switchModule(modName) {
             activeModule = modName;
-            ['natures', 'postgame', 'ditto', 'frontier'].forEach(m => {
+            ['natures', 'storyteams', 'postgame', 'frontier'].forEach(m => {
                 document.getElementById(`module-${m}`).classList.toggle('hidden', m !== modName);
             });
             naturesControls.classList.toggle('hidden', modName !== 'natures');
@@ -759,24 +1384,45 @@
             });
 
             if (modName === 'natures') updateNaturesUI();
+            if (modName === 'storyteams') renderStoryTeamsSection();
             if (modName === 'postgame') renderPostGameSection();
-            if (modName === 'ditto') renderDittoTable();
-            if (modName === 'frontier') renderFrontierTable();
         }
 
         masterTabs.forEach(btn => {
             btn.addEventListener('click', () => switchModule(btn.dataset.module));
         });
 
+        // Battle Frontier Team Sub-Switcher
+        const bfTeamTabTower = document.getElementById('bfTeamTabTower');
+        const bfTeamTabMeta = document.getElementById('bfTeamTabMeta');
+        const bfSubTower = document.getElementById('bfSubTower');
+        const bfSubMeta = document.getElementById('bfSubMeta');
+
+        function switchBfTeam(team) {
+            const isTower = team === 'tower';
+            bfSubTower.classList.toggle('hidden', !isTower);
+            bfSubMeta.classList.toggle('hidden', isTower);
+
+            bfTeamTabTower.className = isTower
+                ? 'px-3.5 py-2 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow'
+                : 'px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+            bfTeamTabMeta.className = !isTower
+                ? 'px-3.5 py-2 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow'
+                : 'px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+        }
+
+        bfTeamTabTower.addEventListener('click', () => switchBfTeam('tower'));
+        bfTeamTabMeta.addEventListener('click', () => switchBfTeam('meta'));
+
         // =========================================================================
-        // 7. MODULE 1 LOGIC: BEST NATURES (FRLG & RSE)
+        // 5. MODULE 1 LOGIC: BEST NATURES (FRLG & RSE)
         // =========================================================================
         function getSpriteHtml(pokemon, sizeClass = "w-8 h-8") {
             const folder = GAME_DATA[activeGame].spriteFolder;
             const primaryUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/${folder}/${pokemon.id}.png`;
             const secondaryUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
-            return `<img src="${primaryUrl}" alt="${pokemon.name}" loading="lazy" 
-                onerror="if(this.src !== '${secondaryUrl}'){this.src='${secondaryUrl}';}else{this.src='https://placehold.co/40x40/1e293b/94a3b8?text=${pokemon.id}';}" 
+            return `<img src="${primaryUrl}" alt="${pokemon.name}" loading="lazy"
+                onerror="if(this.src !== '${secondaryUrl}'){this.src='${secondaryUrl}';}else{this.src='https://placehold.co/40x40/1e293b/94a3b8?text=${pokemon.id}';}"
                 class="${sizeClass} object-contain sprite-img shrink-0">`;
         }
 
@@ -1114,7 +1760,153 @@
         });
 
         // =========================================================================
-        // 8. MODULE 2 LOGIC: POST-GAME & TRAINING COMPENDIUM
+        // 6. MODULE 2 LOGIC: STORY TEAMS & GYM WALKTHROUGHS
+        // =========================================================================
+        const storyTabFRLG = document.getElementById('storyTabFRLG');
+        const storyTabRSE = document.getElementById('storyTabRSE');
+        const storySearchInput = document.getElementById('storySearchInput');
+        const storyTeamsContentArea = document.getElementById('storyTeamsContentArea');
+
+        function setStoryGame(game) {
+            activeStoryGame = game;
+            storyTabFRLG.className = game === 'FRLG'
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-gradient-to-r from-red-600 to-emerald-600 text-white shadow'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+            storyTabRSE.className = game === 'RSE'
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-gradient-to-r from-rose-600 via-sky-600 to-emerald-600 text-white shadow'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+            renderStoryTeamsSection();
+        }
+
+        storyTabFRLG.addEventListener('click', () => setStoryGame('FRLG'));
+        storyTabRSE.addEventListener('click', () => setStoryGame('RSE'));
+
+        storySearchInput.addEventListener('input', (e) => {
+            storySearchQuery = e.target.value.toLowerCase().trim();
+            renderStoryTeamsSection();
+        });
+
+        function renderStoryTeamsSection() {
+            const q = storySearchQuery;
+            const teamsList = STORY_TEAMS_DATA[activeStoryGame].filter(team => {
+                if (!q) return true;
+                return team.name.toLowerCase().includes(q) ||
+                       team.roster.some(r => {
+                           const nat = getBestNatureForPokemon(activeStoryGame, r.mon).toLowerCase();
+                           return r.mon.toLowerCase().includes(q) || nat.includes(q) || r.moves.some(m => m.toLowerCase().includes(q));
+                       }) ||
+                       team.gyms.some(g => g.target.toLowerCase().includes(q) || (g.badges && g.badges.some(b => b.toLowerCase().includes(q))) || g.plan.toLowerCase().includes(q));
+            });
+            const spriteDir = activeStoryGame === 'FRLG' ? 'firered-leafgreen' : 'emerald';
+
+            if (teamsList.length === 0) {
+                storyTeamsContentArea.innerHTML = `
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-10 text-center text-xs text-slate-400">
+                        No story teams or gym strategies matched your filter in ${activeStoryGame}.
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<div class="space-y-6">`;
+            teamsList.forEach(team => {
+                const rosterHtml = team.roster.map((slot, idx) => {
+                    const primarySprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/${spriteDir}/${slot.id}.png`;
+                    const fallbackSprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${slot.id}.png`;
+                    const bestNature = getBestNatureForPokemon(activeStoryGame, slot.mon);
+
+                    const movesGridHtml = slot.moves.map(m => {
+                        const mType = MOVE_TYPES[m] || "NORM";
+                        const typeColorClass = TYPE_BADGE_STYLES[mType] || "text-slate-400";
+                        return `
+                            <div class="bg-slate-900/95 border border-slate-800 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 flex items-center justify-between gap-1.5">
+                                <span class="truncate" title="${m}">${m}</span>
+                                <span class="text-[9px] ${typeColorClass} font-extrabold shrink-0">${mType}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="bg-slate-950/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between space-y-3 card-hover">
+                            <div class="flex items-center gap-3 pb-2.5 border-b border-slate-800/90">
+                                <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                                    <img src="${primarySprite}" alt="${slot.mon}" loading="lazy"
+                                        onerror="if(this.src !== '${fallbackSprite}'){this.src='${fallbackSprite}';}else{this.src='https://placehold.co/40x40/1e293b/94a3b8?text=${slot.id}';}"
+                                        class="w-10 h-10 object-contain sprite-img">
+                                </div>
+                                <div class="min-w-0 flex-grow">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="text-[10px] font-bold text-slate-500">#${idx + 1}</span>
+                                        <span class="text-sm font-extrabold text-white truncate">${slot.mon}</span>
+                                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" title="Best Nature from Module 1">${bestNature}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Moveset</div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    ${movesGridHtml}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const gymsHtml = team.gyms.map(g => {
+                    const badgesHtml = (g.badges || []).map((b, bIdx) => {
+                        const styleClass = bIdx === 0
+                            ? (activeStoryGame === 'FRLG' ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30')
+                            : 'bg-slate-800 text-slate-300 border-slate-700';
+                        return `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${styleClass}">${b}</span>`;
+                    }).join('');
+
+                    return `
+                        <div class="bg-slate-950/75 border border-slate-800/80 rounded-xl p-3.5 space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="text-xs sm:text-sm font-extrabold ${activeStoryGame === 'FRLG' ? 'text-rose-400' : 'text-emerald-400'}">${g.target}</div>
+                                <div class="flex flex-wrap items-center gap-1.5">${badgesHtml}</div>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">${g.plan}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                html += `
+                    <article class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2 h-6 rounded-full ${activeStoryGame === 'FRLG' ? 'bg-rose-500' : 'bg-emerald-500'} inline-block"></span>
+                                <h4 class="text-lg font-extrabold text-white tracking-tight">${team.name}</h4>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${activeStoryGame === 'FRLG' ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">
+                                ${activeStoryGame === 'FRLG' ? 'FireRed / LeafGreen' : 'Ruby / Sapphire / Emerald'}
+                            </span>
+                        </div>
+
+                        <!-- 6-Pokemon Roster Grid -->
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Full 6-Pokémon Roster, Best Natures &amp; Movesets</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                ${rosterHtml}
+                            </div>
+                        </div>
+
+                        <!-- Gym Leader Strategy Guide -->
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2.5">How to Beat Gym Leaders with This Team</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                ${gymsHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+            html += `</div>`;
+            storyTeamsContentArea.innerHTML = html;
+        }
+
+        // =========================================================================
+        // 7. MODULE 3 LOGIC: POST-GAME & TRAINING COMPENDIUM
         // =========================================================================
         const pgSubTabs = document.querySelectorAll('.pg-tab');
         const pgSearchInput = document.getElementById('pgSearchInput');
@@ -1413,159 +2205,6 @@
 
             pgContentArea.innerHTML = html;
         }
-
-        // =========================================================================
-        // 9. MODULE 3 LOGIC: DITTO PERFECT IV CHECKER
-        // =========================================================================
-        const dittoLevelSelect = document.getElementById('dittoLevelSelect');
-        const dittoHpInput = document.getElementById('dittoHpInput');
-        const dittoStatInput = document.getElementById('dittoStatInput');
-        const dittoEvalResult = document.getElementById('dittoEvalResult');
-        const dittoTableBody = document.getElementById('dittoTableBody');
-
-        // Populate level dropdown once
-        DITTO_IV_TABLE.forEach(row => {
-            const opt = document.createElement('option');
-            opt.value = row.lvl;
-            opt.textContent = `Level ${row.lvl} (Max HP: ${row.hp})`;
-            dittoLevelSelect.appendChild(opt);
-        });
-
-        function evaluateDittoInputs() {
-            const selLvl = dittoLevelSelect.value;
-            const hpVal = parseInt(dittoHpInput.value, 10);
-            const statVal = parseInt(dittoStatInput.value, 10);
-
-            if (selLvl === 'ALL') {
-                dittoEvalResult.textContent = "Select a Level to check exact IVs.";
-                return;
-            }
-            const row = DITTO_IV_TABLE.find(r => r.lvl === parseInt(selLvl, 10));
-            if (!row) return;
-
-            let notes = [];
-            if (!isNaN(hpVal)) {
-                notes.push(hpVal === row.hp ? `HP ${hpVal} = 31 IV!` : `HP ${hpVal} (< ${row.hp} max)`);
-            }
-            if (!isNaN(statVal)) {
-                if (statVal === row.benStat) notes.push(`Stat ${statVal} = +Nature (${row.benIv} IV)`);
-                else if (statVal === row.neuStat) notes.push(`Stat ${statVal} = Neutral (${row.neuIv} IV)`);
-                else if (statVal === row.hinStat) notes.push(`Stat ${statVal} = -Nature (${row.hinIv} IV)`);
-                else notes.push(`Stat ${statVal} (Target: ${row.hinStat}/${row.neuStat}/${row.benStat})`);
-            }
-            dittoEvalResult.textContent = notes.length ? notes.join(' • ') : `Lv.${row.lvl} Maxes: HP ${row.hp} | Stat ${row.neuStat} (Neu) / ${row.benStat} (+Nat)`;
-        }
-
-        function renderDittoTable() {
-            const selLvl = dittoLevelSelect.value;
-            const rows = selLvl === 'ALL' ? DITTO_IV_TABLE : DITTO_IV_TABLE.filter(r => r.lvl === parseInt(selLvl, 10));
-            evaluateDittoInputs();
-
-            dittoTableBody.innerHTML = rows.map(r => `
-                <tr class="hover:bg-slate-800/50 transition">
-                    <td class="py-2.5 px-3 font-extrabold text-white">Lv. ${r.lvl}</td>
-                    <td class="py-2.5 px-3 font-bold text-emerald-400">${r.hp}</td>
-                    <td class="py-2.5 px-3 text-slate-200"><span class="font-bold text-amber-300">${r.neuStat}</span> <span class="text-slate-400">(${r.neuIv} IV)</span></td>
-                    <td class="py-2.5 px-3 text-slate-200"><span class="font-bold text-rose-400">${r.benStat}</span> <span class="text-slate-400">(${r.benIv} IV)</span></td>
-                    <td class="py-2.5 px-3 text-slate-200"><span class="font-bold text-sky-400">${r.hinStat}</span> <span class="text-slate-400">(${r.hinIv} IV)</span></td>
-                </tr>
-            `).join('');
-        }
-
-        dittoLevelSelect.addEventListener('change', renderDittoTable);
-        dittoHpInput.addEventListener('input', evaluateDittoInputs);
-        dittoStatInput.addEventListener('input', evaluateDittoInputs);
-
-        // =========================================================================
-        // 10. MODULE 4 LOGIC: EMERALD BATTLE FRONTIER ROSTER
-        // =========================================================================
-        const bfSearchInput = document.getElementById('bfSearchInput');
-        const bfNatureFilter = document.getElementById('bfNatureFilter');
-        const bfTableBody = document.getElementById('bfTableBody');
-        const bfCountBadge = document.getElementById('bfCountBadge');
-        const bfPageInfo = document.getElementById('bfPageInfo');
-        const bfPrevPage = document.getElementById('bfPrevPage');
-        const bfNextPage = document.getElementById('bfNextPage');
-
-        // Populate BF Nature Filter
-        NATURES_META.forEach(n => {
-            const opt = document.createElement('option');
-            opt.value = n.name;
-            opt.textContent = `${n.name} (${n.neutral ? 'Neutral' : '+' + n.plus + ' / -' + n.minus})`;
-            bfNatureFilter.appendChild(opt);
-        });
-
-        function renderFrontierTable() {
-            const q = bfSearchQuery.toLowerCase().trim();
-            const filtered = BATTLE_FRONTIER_RAW.filter(row => {
-                const [entry, species, inst, nature, item, moves, ability] = row;
-                if (bfSelectedNature !== 'ALL' && nature !== bfSelectedNature) return false;
-                if (!q) return true;
-                return species.toLowerCase().includes(q) ||
-                       nature.toLowerCase().includes(q) ||
-                       item.toLowerCase().includes(q) ||
-                       moves.toLowerCase().includes(q) ||
-                       ability.toLowerCase().includes(q) ||
-                       String(entry) === q;
-            });
-
-            bfCountBadge.textContent = `${filtered.length} Sets`;
-            const totalPages = Math.max(1, Math.ceil(filtered.length / BF_PER_PAGE));
-            if (bfPage > totalPages) bfPage = totalPages;
-
-            const startIdx = (bfPage - 1) * BF_PER_PAGE;
-            const pageItems = filtered.slice(startIdx, startIdx + BF_PER_PAGE);
-
-            bfPageInfo.textContent = filtered.length === 0
-                ? 'No matching Frontier sets'
-                : `Showing ${startIdx + 1}–${Math.min(startIdx + BF_PER_PAGE, filtered.length)} of ${filtered.length} sets`;
-            bfPrevPage.disabled = bfPage <= 1;
-            bfNextPage.disabled = bfPage >= totalPages;
-
-            bfTableBody.innerHTML = pageItems.map(row => {
-                const [entry, species, inst, nature, item, moves, ability, evs, lv100Stats, lv100Spe, lv50Stats, lv50Spe] = row;
-                return `
-                    <tr class="hover:bg-slate-800/50 transition">
-                        <td class="py-2.5 px-3 font-mono text-slate-400">#${entry}</td>
-                        <td class="py-2.5 px-3 font-extrabold text-white whitespace-nowrap">${species} <span class="text-xs font-normal text-slate-400">(Set ${inst})</span></td>
-                        <td class="py-2.5 px-3 font-bold text-amber-300">${nature}</td>
-                        <td class="py-2.5 px-3 font-semibold text-sky-300 whitespace-nowrap">${item}</td>
-                        <td class="py-2.5 px-3 text-slate-200">${moves}</td>
-                        <td class="py-2.5 px-3 text-slate-400">${ability}</td>
-                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-300">${evs}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">
-                            <span class="font-bold text-emerald-400">Spe ${lv50Spe}</span>
-                            <div class="text-[10px] font-mono text-slate-400">${lv50Stats}</div>
-                        </td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">
-                            <span class="font-bold text-rose-400">Spe ${lv100Spe}</span>
-                            <div class="text-[10px] font-mono text-slate-400">${lv100Stats}</div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        bfSearchInput.addEventListener('input', (e) => {
-            bfSearchQuery = e.target.value;
-            bfPage = 1;
-            renderFrontierTable();
-        });
-
-        bfNatureFilter.addEventListener('change', (e) => {
-            bfSelectedNature = e.target.value;
-            bfPage = 1;
-            renderFrontierTable();
-        });
-
-        bfPrevPage.addEventListener('click', () => {
-            if (bfPage > 1) { bfPage--; renderFrontierTable(); }
-        });
-
-        bfNextPage.addEventListener('click', () => {
-            bfPage++;
-            renderFrontierTable();
-        });
 
         // Initial Render
         updateNaturesUI();
